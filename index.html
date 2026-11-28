@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#180b2d">
+<meta name="theme-color" content="#10001f">
 <title>Andrzejkowe Zagadki QR</title>
 
 <style>
@@ -12,97 +13,95 @@
 }
 
 :root {
-    --gold: #f0cf75;
-    --purple: #241238;
+    --gold: #ffda78;
+    --purple: #a64dff;
+    --dark: #10001f;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    padding: 24px 14px;
-    background:
-        radial-gradient(ellipse at 50% 0%, #593080 0%, transparent 55%),
-        radial-gradient(ellipse at 10% 80%, #30134d 0%, transparent 55%),
-        linear-gradient(145deg, #10051f, #241039 55%, #10051f);
-    color: white;
+    overflow-x: hidden;
     font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 0%, #502078 0%, transparent 45%),
+        radial-gradient(ellipse at 0% 100%, #40116b 0%, transparent 45%),
+        linear-gradient(135deg, #090014, #1d0738, #080012);
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
-    position: relative;
+    padding: 22px 14px;
 }
 
-/* MAGICZNE TŁO */
+/* TŁO */
 
-#magicBackground {
+#background {
     position: fixed;
     inset: 0;
+    z-index: 0;
+    pointer-events: none;
     overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
 }
 
-.spark {
+.aurora {
     position: absolute;
-    bottom: -30px;
-    color: #f8d77b;
-    opacity: 0;
-    animation: floatSpark linear infinite;
-    text-shadow: 0 0 12px #f4cb63, 0 0 25px #e8ad35;
+    width: 140%;
+    height: 55%;
+    left: -20%;
+    top: 15%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(134, 45, 255, .16),
+        rgba(255, 202, 91, .12),
+        rgba(153, 55, 255, .2),
+        transparent
+    );
+    filter: blur(45px);
+    animation: auroraMove 9s ease-in-out infinite alternate;
 }
 
-@keyframes floatSpark {
-    0% {
-        transform: translateY(0) rotate(0deg) scale(.4);
-        opacity: 0;
-    }
-    15% {
-        opacity: .9;
-    }
-    80% {
-        opacity: .7;
-    }
-    100% {
-        transform: translateY(-110vh) rotate(360deg) scale(1.3);
-        opacity: 0;
-    }
+@keyframes auroraMove {
+    from { transform: translateX(-12%) rotate(-12deg) scale(1); }
+    to { transform: translateX(12%) rotate(12deg) scale(1.3); }
 }
 
-.mist {
+.fog {
     position: absolute;
-    width: 65vw;
-    height: 65vw;
-    max-width: 550px;
-    max-height: 550px;
+    width: 70vw;
+    height: 70vw;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(142, 73, 193, .12), transparent 70%);
-    filter: blur(20px);
-    animation: mistMove 14s ease-in-out infinite alternate;
+    filter: blur(65px);
+    opacity: .14;
+    background: #9b42ff;
+    animation: fogMove 12s ease-in-out infinite alternate;
 }
 
-.mist.one {
-    top: 5%;
+.fog.one {
     left: -30%;
+    top: 15%;
 }
 
-.mist.two {
-    bottom: -20%;
-    right: -30%;
-    animation-delay: -7s;
+.fog.two {
+    right: -35%;
+    bottom: 0;
+    background: #d69a32;
+    animation-delay: -5s;
 }
 
-@keyframes mistMove {
-    from { transform: translate(0, 0) scale(.8); }
-    to { transform: translate(35vw, -15vh) scale(1.3); }
+@keyframes fogMove {
+    from { transform: translate(0,0) scale(.8); }
+    to { transform: translate(35px,-45px) scale(1.4); }
 }
 
-.ambient {
+#particleCanvas {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.4) 100%);
+    z-index: 15;
 }
 
 /* GŁÓWNA KARTA */
@@ -112,350 +111,573 @@ body {
     z-index: 2;
     width: 100%;
     max-width: 460px;
-    background: rgba(25, 12, 45, .91);
-    border: 1px solid rgba(240, 207, 117, .75);
-    border-radius: 24px;
-    padding: 26px 20px;
-    text-align: center;
+    padding: 28px 22px;
+    border: 1px solid rgba(255, 215, 120, .65);
+    border-radius: 25px;
+    background: rgba(18, 4, 39, .91);
     box-shadow:
-        0 0 25px rgba(212,175,55,.2),
-        0 0 70px rgba(125,65,170,.15),
-        inset 0 0 25px rgba(212,175,55,.04);
-    backdrop-filter: blur(12px);
-    animation: cardAppear .8s ease both;
+        0 0 25px rgba(175, 70, 255, .4),
+        0 0 70px rgba(255, 185, 60, .15),
+        inset 0 0 35px rgba(255,255,255,.04);
+    text-align: center;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    animation: cardEnter .9s ease;
 }
 
-@keyframes cardAppear {
-    from { opacity: 0; transform: translateY(25px) scale(.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.88);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
 }
 
-.symbol {
-    font-size: 43px;
-    margin-bottom: 8px;
+.container::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 27px;
+    padding: 2px;
+    background: linear-gradient(
+        135deg,
+        #ffdf80,
+        #8b37ff,
+        #fff0bd,
+        #8c3dff,
+        #ffdf80
+    );
+    background-size: 300% 300%;
+    animation: borderMagic 5s linear infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@keyframes borderMagic {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+/* NAGŁÓWEK */
+
+.crystal {
+    font-size: 65px;
     display: inline-block;
-    filter: drop-shadow(0 0 12px #d9b45c);
+    filter:
+        drop-shadow(0 0 10px #dca4ff)
+        drop-shadow(0 0 25px #a94cff);
     animation: crystalFloat 3s ease-in-out infinite;
 }
 
 @keyframes crystalFloat {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-9px) rotate(5deg); }
+    0%,100% {
+        transform: translateY(0) rotate(-8deg) scale(1);
+    }
+    50% {
+        transform: translateY(-13px) rotate(8deg) scale(1.1);
+    }
 }
 
 h1 {
     color: var(--gold);
-    font-size: 25px;
-    margin: 5px 0 8px;
-    text-shadow: 0 0 15px rgba(240,207,117,.5);
+    font-size: 27px;
+    margin: 7px 0 12px;
+    text-shadow:
+        0 0 10px #ffbd43,
+        0 0 30px #ff9f20;
+    animation: titleGlow 2s infinite alternate;
 }
 
-.subtitle {
-    color: #c9b9dc;
-    font-size: 14px;
-    margin-bottom: 24px;
+@keyframes titleGlow {
+    from { text-shadow: 0 0 10px #ffbd43; }
+    to { text-shadow: 0 0 25px #ffbd43, 0 0 45px #ff8c00; }
+}
+
+.soundButton {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: auto;
+    padding: 9px 11px;
+    border: 1px solid rgba(255,220,130,.4);
+    border-radius: 20px;
+    color: #ffe6a1;
+    background: rgba(255,255,255,.08);
+    box-shadow: none;
+    font-size: 12px;
 }
 
 .progress {
-    color: var(--gold);
-    font-size: 14px;
-    margin-bottom: 10px;
+    color: #e6d5ff;
+    font-size: 13px;
+    margin: 18px 0;
 }
 
-.progress-bar {
-    width: 100%;
-    height: 9px;
-    background: #392653;
+.progressBar {
+    height: 8px;
+    background: #35204d;
     border-radius: 20px;
     overflow: hidden;
-    margin-bottom: 24px;
-    box-shadow: inset 0 0 5px #000;
+    margin-top: 9px;
 }
 
-.progress-fill {
+.progressFill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #9b6b22, #fff0a8, #d4a638);
-    box-shadow: 0 0 12px #f0cf75;
+    background: linear-gradient(90deg, #8b38ff, #ffdb75, #fff4bd);
+    box-shadow: 0 0 18px gold;
     transition: width .8s ease;
 }
 
-.card {
-    background: linear-gradient(145deg, rgba(68,39,94,.8), rgba(37,19,57,.95));
-    border: 1px solid rgba(212,175,55,.4);
-    border-radius: 17px;
-    padding: 21px 15px;
-    margin-bottom: 18px;
-    box-shadow: inset 0 0 25px rgba(212,175,55,.04);
-}
-
-.question-number {
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
-}
+/* ZAGADKA */
 
 .question {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.65;
+    color: #fff3d4;
+    margin: 25px 0;
+    text-shadow: 0 0 10px rgba(255,255,255,.1);
 }
 
 input {
     width: 100%;
     padding: 15px;
     border-radius: 12px;
-    border: 1px solid #b58b38;
-    background: #211334;
+    border: 1px solid #b98aff;
+    background: rgba(255,255,255,.08);
     color: white;
-    font-size: 16px;
+    font-size: 17px;
     text-align: center;
     outline: none;
-    margin-bottom: 12px;
-    transition: .3s;
+    margin-bottom: 14px;
 }
 
 input:focus {
-    border-color: #ffe69a;
-    box-shadow: 0 0 15px rgba(240,207,117,.3);
+    border-color: #ffda78;
+    box-shadow:
+        0 0 12px rgba(255,215,100,.5),
+        0 0 30px rgba(165,80,255,.25);
 }
 
 input::placeholder {
-    color: #a999b8;
+    color: #bca9d3;
 }
 
 button {
     width: 100%;
     padding: 15px;
-    border: 1px solid #f4d781;
+    border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg, #f3d982, #b58b38);
-    color: #241333;
+    color: #27133b;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(212,175,55,.25);
-    transition: .2s;
+    background: linear-gradient(135deg, #fff0ac, #e0ad42);
+    box-shadow:
+        0 0 15px rgba(255,205,90,.35),
+        0 0 30px rgba(255,205,90,.12);
+    transition: transform .2s, box-shadow .2s;
 }
 
 button:active {
-    transform: scale(.97);
+    transform: scale(.95);
+    box-shadow: 0 0 30px gold;
 }
 
-.message {
-    margin-top: 15px;
-    font-size: 14px;
+#message {
+    min-height: 28px;
+    margin-top: 16px;
+    font-weight: bold;
     line-height: 1.5;
 }
 
-.error {
-    color: #ff8585;
+.correct {
+    color: #ffe28a;
+    text-shadow: 0 0 15px gold;
 }
 
-.success {
-    color: #b7ffc4;
+.wrong {
+    color: #ff7777;
+    text-shadow: 0 0 12px red;
 }
 
-/* DOBRA ODPOWIEDŹ */
+/* ODKRYCIE LITERY */
 
 .result {
     display: none;
-    margin-top: 20px;
-    padding: 21px 15px;
-    border: 1px solid #e8c35e;
-    border-radius: 17px;
-    background: linear-gradient(145deg, rgba(94,66,34,.3), rgba(212,175,55,.08));
-    box-shadow: 0 0 25px rgba(212,175,55,.2);
+    position: relative;
+    margin-top: 22px;
+    padding: 20px 14px;
+    border: 1px solid #e8c15d;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle, rgba(255,205,90,.18), transparent 75%),
+        rgba(255,255,255,.035);
+    overflow: hidden;
+}
+
+.result::before {
+    content: "";
+    position: absolute;
+    inset: -80%;
+    background: conic-gradient(
+        transparent,
+        rgba(255,215,100,.2),
+        transparent,
+        rgba(160,70,255,.2),
+        transparent
+    );
+    animation: resultSpin 5s linear infinite;
+}
+
+@keyframes resultSpin {
+    to { transform: rotate(360deg); }
+}
+
+.result > * {
+    position: relative;
+    z-index: 1;
 }
 
 .result.show {
     display: block;
-    animation: resultAppear .8s cubic-bezier(.2,1.5,.5,1) both;
+    animation: revealResult 1s cubic-bezier(.2,1.5,.4,1);
 }
 
-@keyframes resultAppear {
-    0% { opacity: 0; transform: scale(.65) translateY(20px); }
-    70% { transform: scale(1.06); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.result-label {
-    color: #e8d9ae;
-    font-size: 13px;
-    letter-spacing: 1px;
+@keyframes revealResult {
+    0% {
+        opacity: 0;
+        transform: scale(.2) rotate(-12deg);
+        filter: blur(15px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.13) rotate(3deg);
+        filter: blur(0);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
 }
 
 .letter {
-    color: #ffe28a;
-    font-size: 66px;
-    font-weight: bold;
-    margin: 8px 0 18px;
-    text-shadow: 0 0 12px #e6bb4b, 0 0 35px #e9b63b;
-    animation: letterGlow 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes letterGlow {
-    from { transform: scale(1); text-shadow: 0 0 10px #e6bb4b; }
-    to { transform: scale(1.12); text-shadow: 0 0 20px #ffe58d, 0 0 50px #e9b63b; }
-}
-
-.location-title {
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-.location {
-    font-size: 19px;
-    line-height: 1.5;
-    font-weight: bold;
-    color: white;
-}
-
-.scan-info {
-    color: #d3c3e1;
-    font-size: 13px;
-    margin-top: 15px;
-    line-height: 1.5;
-}
-
-.letters-box {
-    margin-top: 20px;
-    padding: 14px 10px;
-    background: rgba(17,7,31,.7);
-    border: 1px solid rgba(212,175,55,.2);
-    border-radius: 12px;
-}
-
-.letters-title {
-    color: #c9b9dc;
-    font-size: 12px;
-    margin-bottom: 10px;
-}
-
-.letters {
-    color: var(--gold);
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 5px;
-    overflow-wrap: anywhere;
-}
-
-.locked {
-    color: var(--gold);
-    line-height: 1.6;
-    margin-top: 20px;
-}
-
-.finish {
-    display: none;
-}
-
-.finish.show {
     display: block;
-    animation: resultAppear .8s ease both;
-}
-
-.finish h2 {
-    color: var(--gold);
-    font-size: 27px;
-    text-shadow: 0 0 20px #d4af37;
-}
-
-.final-word {
-    font-size: 27px;
-    color: #f0cf75;
+    font-size: 82px;
+    color: #ffdf79;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin: 20px 0;
-    overflow-wrap: anywhere;
+    text-shadow:
+        0 0 8px white,
+        0 0 20px gold,
+        0 0 50px orange,
+        0 0 80px #ff8c00;
+    animation: letterPulse 1s infinite alternate;
 }
 
-.footer {
-    color: #a38bbd;
-    font-size: 11px;
-    margin-top: 25px;
+@keyframes letterPulse {
+    from {
+        transform: scale(.95);
+        filter: brightness(1);
+    }
+    to {
+        transform: scale(1.16);
+        filter: brightness(1.6);
+    }
 }
 
-/* BŁĘDNA ODPOWIEDŹ */
-
-.wrong {
-    animation: shake .4s ease;
+.clue {
+    margin-top: 15px;
+    color: #f1e4ff;
+    line-height: 1.6;
 }
 
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-8px); }
-    40%, 80% { transform: translateX(8px); }
+.hidden {
+    display: none !important;
 }
 
-.wrong input {
-    border-color: #ff5555;
-    box-shadow: 0 0 18px rgba(255,60,60,.5);
+/* EKRAN BLOKADY */
+
+#blockedScreen {
+    line-height: 1.6;
+    animation: cardEnter .7s ease;
 }
 
-.wrong-flash {
-    animation: redFlash .5s ease;
+#blockedScreen h2 {
+    color: #ffda78;
 }
 
-@keyframes redFlash {
-    0%, 100% { box-shadow: none; }
-    50% { box-shadow: 0 0 35px rgba(255,40,40,.5); }
-}
+/* EFEKTY PEŁNOEKRANOWE */
 
-/* EFEKTY CZĄSTECZKOWE */
-
-.particle {
+#effectLayer {
     position: fixed;
-    z-index: 10;
+    inset: 0;
+    z-index: 20;
     pointer-events: none;
-    font-size: 18px;
-    color: #ffe38a;
-    text-shadow: 0 0 12px #f2bd46;
-    animation: particleFly 1.3s ease-out forwards;
+    overflow: hidden;
 }
 
-@keyframes particleFly {
+.flash {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.flash.good {
+    background: radial-gradient(
+        circle,
+        rgba(255,255,220,.95) 0%,
+        rgba(255,220,100,.55) 20%,
+        rgba(255,150,20,.2) 55%,
+        transparent 85%
+    );
+    animation: megaFlash .9s ease-out;
+}
+
+.flash.bad {
+    background: radial-gradient(
+        circle,
+        rgba(255,30,30,.25),
+        rgba(255,0,0,.65)
+    );
+    animation: badFlash .65s ease;
+}
+
+@keyframes megaFlash {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    30% { opacity: .65; }
+    55% { opacity: .25; }
+    100% { opacity: 0; }
+}
+
+@keyframes badFlash {
+    0%,100% { opacity: 0; }
+    15%,45% { opacity: .9; }
+    30% { opacity: .25; }
+}
+
+/* PORTAL */
+
+.portal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ffe7a0;
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    box-shadow:
+        0 0 15px #fff,
+        0 0 30px gold,
+        inset 0 0 20px gold;
+    animation: portalExpand 1.1s ease-out forwards;
+}
+
+.portal::before,
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 2px dashed #ffdc72;
+    border-radius: 50%;
+    animation: portalRotate 2s linear infinite;
+}
+
+.portal::after {
+    inset: -27px;
+    border-color: #c17aff;
+    animation-direction: reverse;
+    animation-duration: 3s;
+}
+
+@keyframes portalExpand {
     0% {
+        width: 10px;
+        height: 10px;
         opacity: 1;
-        transform: translate(0,0) scale(.5) rotate(0);
     }
     100% {
+        width: 120vmax;
+        height: 120vmax;
         opacity: 0;
-        transform: translate(var(--dx),var(--dy)) scale(1.5) rotate(240deg);
+    }
+}
+
+@keyframes portalRotate {
+    to { transform: rotate(360deg); }
+}
+
+/* RUNY */
+
+.rune {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 220px;
+    height: 220px;
+    margin-left: -110px;
+    margin-top: -110px;
+    border: 2px dashed rgba(255,220,120,.95);
+    border-radius: 50%;
+    box-shadow: 0 0 30px gold;
+    animation: runeMagic 2.3s ease-out forwards;
+}
+
+.rune::before,
+.rune::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 2px solid rgba(190,120,255,.8);
+    border-radius: 50%;
+}
+
+.rune::after {
+    inset: 32px;
+    border-style: dotted;
+    border-color: gold;
+}
+
+@keyframes runeMagic {
+    0% {
+        transform: scale(.1) rotate(0deg);
+        opacity: 0;
+    }
+    25% { opacity: 1; }
+    100% {
+        transform: scale(4) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+/* DRGANIA */
+
+.shake {
+    animation: extremeShake .65s ease;
+}
+
+@keyframes extremeShake {
+    0%,100% { transform: translateX(0) rotate(0); }
+    10% { transform: translateX(-15px) rotate(-2deg); }
+    20% { transform: translateX(15px) rotate(2deg); }
+    30% { transform: translateX(-13px) rotate(-2deg); }
+    40% { transform: translateX(13px) rotate(2deg); }
+    50% { transform: translateX(-9px); }
+    60% { transform: translateX(9px); }
+    70% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+/* BŁYSKAWICE */
+
+.lightning {
+    position: absolute;
+    top: -10%;
+    width: 8px;
+    height: 120%;
+    background: #ff4c4c;
+    filter: blur(2px) drop-shadow(0 0 10px red);
+    clip-path: polygon(
+        60% 0, 100% 0, 40% 40%,
+        100% 40%, 0 100%, 30% 52%,
+        0 52%
+    );
+    animation: lightningFlash .35s ease forwards;
+}
+
+@keyframes lightningFlash {
+    0%,100% { opacity: 0; }
+    15%,45% { opacity: 1; }
+    30% { opacity: .15; }
+}
+
+/* KONFETTI */
+
+.confetti {
+    position: fixed;
+    z-index: 30;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    pointer-events: none;
+    animation: confettiFall 3.5s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(1000deg);
+        opacity: 0;
     }
 }
 
 /* FINAŁ */
 
-.confetti {
-    position: fixed;
-    top: -20px;
-    z-index: 15;
-    pointer-events: none;
-    animation: confettiFall linear forwards;
-}
-
-@keyframes confettiFall {
-    0% { transform: translateY(-20px) rotate(0); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(900deg); opacity: 0; }
-}
-
-.final-glow {
-    animation: finalGlow 1.4s ease-in-out infinite alternate;
+.finalWord {
+    font-size: 29px;
+    letter-spacing: 4px;
+    color: #ffe28a;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    text-shadow:
+        0 0 10px white,
+        0 0 25px gold,
+        0 0 55px orange;
+    animation: finalGlow 1.2s infinite alternate;
 }
 
 @keyframes finalGlow {
-    from { text-shadow: 0 0 10px #e5ba48; }
-    to { text-shadow: 0 0 25px #ffe99b, 0 0 60px #e5ba48; }
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    to {
+        transform: scale(1.1);
+        filter: brightness(1.7);
+    }
+}
+
+#finalScreen {
+    animation: finalAppear 1.2s ease;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: scale(.3) rotate(-8deg);
+        filter: blur(15px);
+    }
+    70% { transform: scale(1.1) rotate(2deg); }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+#finalMessage {
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+@media (max-width: 380px) {
+    .container { padding: 25px 16px; }
+    h1 { font-size: 24px; }
+    .question { font-size: 16px; }
+    .soundButton { top: 10px; right: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+    .aurora, .fog, .crystal, h1, .container::before {
+        animation-duration: 10s;
     }
 }
 </style>
@@ -463,512 +685,867 @@ button:active {
 
 <body>
 
-<div id="magicBackground">
-    <div class="mist one"></div>
-    <div class="mist two"></div>
+<div id="background">
+    <div class="aurora"></div>
+    <div class="fog one"></div>
+    <div class="fog two"></div>
 </div>
-<div class="ambient"></div>
 
-<div class="container" id="container">
+<canvas id="particleCanvas"></canvas>
+<div id="effectLayer"></div>
 
-    <div class="symbol">🔮</div>
-    <h1>Magiczne Zagadki QR</h1>
-    <div class="subtitle">Odkryj wszystkie tajemnice Andrzejek...</div>
+<div class="container" id="game">
 
-    <div id="game">
+    <button class="soundButton" id="soundButton" onclick="toggleSound()">
+        🔊 Dźwięk: ON
+    </button>
 
-        <div class="progress" id="progressText">
-            Twoje zebrane litery (0/10)
+    <div class="crystal">🔮</div>
+
+    <h1>Magiczna Zagadka</h1>
+
+    <div class="progress">
+        Twoje zebrane litery
+        <div id="progressText">0/10</div>
+        <div class="progressBar">
+            <div class="progressFill" id="progressFill"></div>
         </div>
-
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <div class="card" id="questionCard">
-            <div class="question-number" id="questionNumber">
-                ZAGADKA NR 1
-            </div>
-            <div class="question" id="question"></div>
-        </div>
-
-        <div id="answerArea">
-            <input type="text" id="answer"
-                placeholder="Wpisz swoją odpowiedź..."
-                autocomplete="off">
-
-            <button onclick="checkAnswer()">
-                ✨ Sprawdź odpowiedź
-            </button>
-        </div>
-
-        <div class="message" id="message"></div>
-
-        <div class="result" id="result">
-            <div class="result-label">
-                ✨ BRAWO! ZDOBYŁEŚ LITERĘ ✨
-            </div>
-
-            <div class="letter" id="letter"></div>
-
-            <div id="locationArea">
-                <div class="location-title">
-                    🔮 GDZIE SZUKAĆ NASTĘPNEGO KODU QR?
-                </div>
-
-                <div class="location" id="location"></div>
-
-                <div class="scan-info">
-                    Zapamiętaj literę i odnajdź kolejną wskazówkę.
-                    Zeskanuj następny kod QR, aby kontynuować!
-                </div>
-            </div>
-
-            <div class="letters-box">
-                <div class="letters-title">
-                    TWOJE DOTYCHCZAS ZDOBYTE LITERY
-                </div>
-                <div class="letters" id="letters"></div>
-            </div>
-        </div>
-
     </div>
 
-    <div class="finish" id="finish">
-        <div class="symbol">🏆</div>
-        <h2 class="final-glow">GRATULACJE!</h2>
+    <div id="gameScreen">
 
-        <p>Udało Ci się rozwiązać wszystkie 10 zagadek!</p>
+        <div class="question" id="question"></div>
 
-        <div class="letters-box">
-            <div class="letters-title">ZEBRANE LITERY</div>
-            <div class="letters" id="finalLetters"></div>
-        </div>
+        <input
+            id="answer"
+            type="text"
+            placeholder="Wpisz swoją odpowiedź..."
+            autocomplete="off"
+        >
 
-        <p>
-            Ułóż zebrane litery w odpowiedniej kolejności,
-            aby odkryć końcowe hasło.
-        </p>
-
-        <input type="text" id="finalAnswer"
-            placeholder="Wpisz hasło końcowe..."
-            autocomplete="off">
-
-        <button onclick="checkFinal()">
-            🔐 Odkryj tajemnicę
+        <button id="checkButton" onclick="checkAnswer()">
+            ✨ Sprawdź odpowiedź
         </button>
 
-        <div class="message" id="finalMessage"></div>
+        <div id="message"></div>
+
+        <div class="result" id="result">
+            <div>Udało Ci się rozwiązać zagadkę!</div>
+            <span class="letter" id="letter"></span>
+            <div class="clue" id="clue"></div>
+        </div>
+
     </div>
 
-    <div class="footer">
-        ✦ ANDRZEJKOWA MAGICZNA PRZYGODA ✦
+    <div id="blockedScreen" class="hidden">
+        <h2>🔒 Ta zagadka jest jeszcze zamknięta</h2>
+        <p>
+            Najpierw rozwiąż poprzednią zagadkę
+            i znajdź kolejny kod QR.
+        </p>
+    </div>
+
+    <div id="finalScreen" class="hidden">
+
+        <h2 style="color:#ffdc80">
+            🌟 WIELKI FINAŁ! 🌟
+        </h2>
+
+        <p>
+            Masz już wszystkie litery.
+            Ułóż z nich magiczne hasło!
+        </p>
+
+        <div class="finalWord">CZAROWNICA</div>
+
+        <input
+            id="finalAnswer"
+            type="text"
+            placeholder="Wpisz końcowe hasło"
+        >
+
+        <button onclick="checkFinal()">
+            ✨ Odkryj finał
+        </button>
+
+        <div id="finalMessage"></div>
+
     </div>
 
 </div>
 
 <script>
 
-const STORAGE_KEY = "andrzejkiPostepQRV6";
+/* =====================================
+   DANE ZAGADEK
+===================================== */
 
-/* ZAGADKI */
-
-const puzzles = [
-    {
-        question: "Wypada w nocy z 29 na 30 listopada, a na stole królują świeczki, wosk i wróżby. Co to za wieczór?",
-        answers: ["andrzejki"],
-        letter: "W",
-        location: "Tam, gdzie piłka odbija się od podłogi, a sportowe emocje sięgają zenitu."
-    },
-    {
-        question: "Topi się w garnuszku, a po wlaniu do zimnej wody może przypominać serce, klucz albo chmurkę. Co to takiego?",
-        answers: ["wosk"],
-        letter: "C",
-        location: "Tam, gdzie uczniowie udają się podczas krótkiej przerwy od lekcji."
-    },
-    {
-        question: "Stoją w rządku od ściany do drzwi. Ten, który pierwszy przekroczy próg, według andrzejkowej tradycji może wskazać przyszłość. Co to?",
-        answers: ["buty", "but"],
-        letter: "I",
-        location: "Tam, gdzie kurtki i plecaki czekają, aż znów ruszysz w drogę."
-    },
-    {
-        question: "Tajemnicza postać, która przepowiada przyszłość i zna odpowiedzi na pytania ukryte w kartach lub magicznej kuli. Kto to?",
-        answers: ["wrozka", "wrozbita", "jasnowidz", "czarodziejka"],
-        letter: "A",
-        location: "Wyżej niż zwykle, tam, gdzie kolejne szkolne tajemnice czekają na odkrycie."
-    },
-    {
-        question: "Ma ząbki, ale nie gryzie. Otwiera drzwi, choć sam nie ma rąk. Co to?",
-        answers: ["klucz"],
-        letter: "R",
-        location: "Tam, gdzie kończy się szkolny dach, a zaczyna świat poza murami."
-    },
-    {
-        question: "Daje światło, ma knot i topi się podczas palenia. Co to?",
-        answers: ["swieca", "swieczka"],
-        letter: "O",
-        location: "Niedaleko miejsca, w którym nauczyciele planują, rozmawiają i rozwiązują szkolne sprawy."
-    },
-    {
-        question: "Można do niej nalać wody, a podczas wróżb andrzejkowych przydaje się do lania wosku. Co to?",
-        answers: ["miska"],
-        letter: "C",
-        location: "Tam, skąd można spojrzeć na sportowe zmagania z nieco innej perspektywy."
-    },
-    {
-        question: "Jest okrągła, tajemnicza i podobno pozwala zobaczyć przyszłość. Z czego korzystają wróżki?",
-        answers: ["krysztalowa kula", "kula krysztalowa"],
-        letter: "N",
-        location: "Tam, gdzie można załatwić sprawy związane z praktykami zawodowymi."
-    },
-    {
-        question: "Ma słodkie nadzienie, a w środku może skrywać przepowiednię. Co to za przysmak?",
-        answers: ["ciasteczko z wrozba", "ciastko z wrozba", "ciasteczko", "ciastko"],
-        letter: "Z",
-        location: "Tam, gdzie szkolne drogi się łączą i można przejść z jednej części budynku do drugiej."
-    },
-    {
-        question: "Jest okrągła, można nią zapłacić i często ma dwie różne strony. Co to?",
-        answers: ["moneta"],
-        letter: "A",
-        location: null
-    }
+const PUZZLES = [
+{
+    question: "Wypada w nocy z 29 na 30 listopada, a na stole królują świeczki, wosk i wróżby. Co to za wieczór?",
+    answers: ["andrzejki"],
+    letter: "W",
+    clue: "Tam, gdzie piłka odbija się od podłogi, a sportowe emocje sięgają zenitu."
+},
+{
+    question: "Topi się w garnuszku, chlapnie w zimnej wodzie i nagle zamienia się w serce, klucz albo chmurkę. Co to jest?",
+    answers: ["wosk"],
+    letter: "C",
+    clue: "Tam, gdzie uczniowie udają się podczas krótkiej przerwy od lekcji."
+},
+{
+    question: "Stoją w rządku od ściany do drzwi. Ten, który pierwszy przekroczy próg, może zwiastować rychłe zamążpójście. Co to jest?",
+    answers: ["buty", "but"],
+    letter: "I",
+    clue: "Tam, gdzie kurtki i plecaki czekają, aż znów ruszysz w drogę."
+},
+{
+    question: "Tajemnicza osoba, która zagląda w przyszłość, przepowiada los i zna odpowiedzi na pytania. Kto to?",
+    answers: ["wrozka", "wrozbita", "jasnowidz", "czarodziejka"],
+    letter: "A",
+    clue: "Wyżej niż zwykle, tam, gdzie kolejne szkolne tajemnice czekają na odkrycie."
+},
+{
+    question: "Ma ząbki, choć nie je. Otwiera drzwi, choć nie ma rąk. Co to jest?",
+    answers: ["klucz"],
+    letter: "R",
+    clue: "Tam, gdzie kończy się szkolny dach, a zaczyna świat poza murami."
+},
+{
+    question: "Ma knot, daje światło i często towarzyszy andrzejkowym wróżbom. Co to jest?",
+    answers: ["swieca", "swieczka"],
+    letter: "O",
+    clue: "Niedaleko miejsca, w którym nauczyciele planują, rozmawiają i rozwiązują szkolne sprawy."
+},
+{
+    question: "Można do niej nalać wody, wrzucić przedmiot albo wykorzystać podczas wróżb. Co to jest?",
+    answers: ["miska"],
+    letter: "C",
+    clue: "Tam, skąd można spojrzeć na sportowe zmagania z nieco innej perspektywy."
+},
+{
+    question: "Wróżka zagląda do niej, by zobaczyć przyszłość. Jest przezroczysta i przypomina dużą kulę. Co to jest?",
+    answers: ["krysztalowa kula", "kula krysztalowa"],
+    letter: "N",
+    clue: "Tam, gdzie można załatwić sprawy związane z praktykami zawodowymi."
+},
+{
+    question: "Jest słodkie, a w środku skrywa małą karteczkę z przepowiednią. Co to jest?",
+    answers: ["ciasteczko z wrozba", "ciastko z wrozba", "ciasteczko", "ciastko"],
+    letter: "Z",
+    clue: "Tam, gdzie szkolne drogi się łączą i można przejść z jednej części budynku do drugiej."
+},
+{
+    question: "Jest okrągła, metalowa, można nią zapłacić albo rzucić ją do wróżby. Co to jest?",
+    answers: ["moneta"],
+    letter: "A",
+    clue: ""
+}
 ];
 
-/* TŁO - ISKIERKI */
 
-function createBackground() {
-    const bg = document.getElementById("magicBackground");
-    const symbols = ["✦", "✧", "⋆", "✴", "·"];
+/* =====================================
+   POSTĘP GRY
+===================================== */
 
-    for (let i = 0; i < 45; i++) {
-        const spark = document.createElement("span");
-        spark.className = "spark";
-        spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        spark.style.left = Math.random() * 100 + "%";
-        spark.style.fontSize = (8 + Math.random() * 16) + "px";
-        spark.style.animationDuration = (7 + Math.random() * 13) + "s";
-        spark.style.animationDelay = (-Math.random() * 20) + "s";
-        bg.appendChild(spark);
+const STORAGE_KEY = "andrzejkiPostepQRV6";
+
+let progress = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    if (Array.isArray(saved)) {
+        progress = [...new Set(
+            saved.filter(n => Number.isInteger(n) && n >= 0 && n < 10)
+        )];
+    }
+} catch (e) {
+    progress = [];
+}
+
+const params = new URLSearchParams(window.location.search);
+const puzzleNumber = parseInt(params.get("q") || "1", 10);
+const index = puzzleNumber - 1;
+
+let soundEnabled = true;
+let audioContext = null;
+let audioUnlocked = false;
+
+
+/* =====================================
+   DŹWIĘKI – GENEROWANE W KODZIE
+===================================== */
+
+function unlockAudio() {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        audioUnlocked = true;
+
+    } catch (e) {
+        audioUnlocked = false;
     }
 }
 
-/* EFEKT ZŁOTYCH ISKIER */
+function tone(frequency, duration, type = "sine", volume = 0.08, delay = 0) {
+    if (!soundEnabled || !audioContext || !audioUnlocked) return;
 
-function magicBurst(x, y, amount = 32) {
-    const symbols = ["✦", "✧", "✨", "·", "✴"];
+    try {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
 
-    for (let i = 0; i < amount; i++) {
-        const p = document.createElement("span");
-        p.className = "particle";
-        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            audioContext.currentTime + delay
+        );
 
-        p.style.left = x + "px";
-        p.style.top = y + "px";
-        p.style.setProperty("--dx", (Math.random() - .5) * 320 + "px");
-        p.style.setProperty("--dy", (Math.random() - .5) * 300 + "px");
-        p.style.animationDelay = Math.random() * .15 + "s";
+        gain.gain.setValueAtTime(
+            0.001,
+            audioContext.currentTime + delay
+        );
 
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 1700);
+        gain.gain.exponentialRampToValueAtTime(
+            volume,
+            audioContext.currentTime + delay + 0.025
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + delay + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(audioContext.currentTime + delay);
+        oscillator.stop(audioContext.currentTime + delay + duration + 0.05);
+
+    } catch (e) {}
+}
+
+function playCorrectSound() {
+    unlockAudio();
+
+    tone(523, .35, "sine", .12, 0);
+    tone(659, .4, "sine", .12, .12);
+    tone(784, .45, "sine", .13, .25);
+    tone(1047, .8, "sine", .15, .4);
+    tone(1318, .7, "triangle", .08, .55);
+}
+
+function playWrongSound() {
+    unlockAudio();
+
+    tone(180, .35, "sawtooth", .09, 0);
+    tone(130, .4, "square", .07, .13);
+    tone(95, .45, "sawtooth", .08, .3);
+}
+
+function playFinalSound() {
+    unlockAudio();
+
+    const notes = [
+        [392, 0],
+        [523, .18],
+        [659, .36],
+        [784, .54],
+        [1047, .72],
+        [1318, .95],
+        [1568, 1.2]
+    ];
+
+    notes.forEach(note => {
+        tone(note[0], .7, "sine", .13, note[1]);
+    });
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+
+    const button = document.getElementById("soundButton");
+
+    button.textContent = soundEnabled
+        ? "🔊 Dźwięk: ON"
+        : "🔇 Dźwięk: OFF";
+
+    if (soundEnabled) {
+        unlockAudio();
+        tone(660, .2, "sine", .08);
     }
 }
 
-function burstAtElement(element, amount) {
-    const rect = element.getBoundingClientRect();
-    magicBurst(
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2,
-        amount
-    );
-}
 
-/* FINAŁOWE KONFETTI */
-
-function launchConfetti() {
-    const symbols = ["✦", "✧", "✨", "★", "✴"];
-
-    for (let i = 0; i < 90; i++) {
-        const item = document.createElement("span");
-        item.className = "confetti";
-        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        item.style.left = Math.random() * 100 + "vw";
-        item.style.color = ["#ffe38a", "#e7b94d", "#ffffff", "#d9a8ff"][i % 4];
-        item.style.fontSize = (10 + Math.random() * 17) + "px";
-        item.style.animationDuration = (2.5 + Math.random() * 3) + "s";
-        item.style.animationDelay = Math.random() * 1.5 + "s";
-
-        document.body.appendChild(item);
-        setTimeout(() => item.remove(), 6500);
-    }
-}
-
-/* POSTĘP */
+/* =====================================
+   NORMALIZACJA ODPOWIEDZI
+===================================== */
 
 function normalize(text) {
-    return text.toLowerCase().trim()
+    return text.toLowerCase()
+        .trim()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/ł/g, "l")
         .replace(/\s+/g, " ");
 }
 
-function getProgress() {
+
+/* =====================================
+   ZAPIS POSTĘPÓW
+===================================== */
+
+function saveProgress() {
     try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(saved)) {
-            return saved.filter(n =>
-                Number.isInteger(n) && n >= 1 && n <= 10
-            );
-        }
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(progress)
+        );
     } catch (e) {}
-
-    return [];
 }
-
-function saveProgress(progress) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-}
-
-function nextUnlocked(progress) {
-    for (let i = 1; i <= 10; i++) {
-        if (!progress.includes(i)) return i;
-    }
-    return 11;
-}
-
-function getLetters(progress) {
-    return puzzles
-        .filter((p, index) => progress.includes(index + 1))
-        .map(p => p.letter)
-        .join(" ");
-}
-
-const params = new URLSearchParams(window.location.search);
-let currentQuestion = parseInt(params.get("q"), 10);
-
-if (!Number.isInteger(currentQuestion) ||
-    currentQuestion < 1 || currentQuestion > 10) {
-    currentQuestion = 1;
-}
-
-let progress = getProgress();
-
-/* WYŚWIETLANIE */
 
 function updateProgress() {
     const count = progress.length;
+
     document.getElementById("progressText").textContent =
-        `Twoje zebrane litery (${count}/10)`;
+        count + "/10";
 
     document.getElementById("progressFill").style.width =
         (count * 10) + "%";
 }
 
-function showLetters() {
-    document.getElementById("letters").textContent =
-        getLetters(progress);
+
+/* =====================================
+   EFEKTY EKRANOWE
+===================================== */
+
+const effectLayer = document.getElementById("effectLayer");
+
+function showFlash(type) {
+    const flash = document.createElement("div");
+
+    flash.className = "flash " + type;
+    effectLayer.appendChild(flash);
+
+    setTimeout(() => flash.remove(), 1000);
 }
+
+function createPortal() {
+    const portal = document.createElement("div");
+    portal.className = "portal";
+
+    effectLayer.appendChild(portal);
+
+    setTimeout(() => portal.remove(), 1300);
+}
+
+function createRunes() {
+    const rune = document.createElement("div");
+    rune.className = "rune";
+
+    effectLayer.appendChild(rune);
+
+    setTimeout(() => rune.remove(), 2500);
+}
+
+function shakeCard() {
+    const card = document.getElementById("game");
+
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+
+    setTimeout(() => card.classList.remove("shake"), 700);
+}
+
+function createLightning() {
+    for (let i = 0; i < 4; i++) {
+        const bolt = document.createElement("div");
+
+        bolt.className = "lightning";
+        bolt.style.left = (Math.random() * 100) + "%";
+        bolt.style.transform =
+            "rotate(" + (Math.random() * 35 - 17) + "deg)";
+
+        effectLayer.appendChild(bolt);
+
+        setTimeout(() => bolt.remove(), 450);
+    }
+}
+
+
+/* =====================================
+   ANIMOWANE CZĄSTECZKI – CANVAS
+===================================== */
+
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let backgroundParticles = [];
+
+function resizeCanvas() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * ratio;
+    canvas.height = window.innerHeight * ratio;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createBackgroundParticles() {
+    backgroundParticles = [];
+
+    for (let i = 0; i < 45; i++) {
+        backgroundParticles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            size: Math.random() * 2.5 + .5,
+            speed: Math.random() * .5 + .15,
+            alpha: Math.random() * .7 + .2,
+            phase: Math.random() * 6
+        });
+    }
+}
+
+createBackgroundParticles();
+
+function burstParticles(count, color = "gold", power = 1) {
+    const x = window.innerWidth / 2;
+    const y = window.innerHeight / 2;
+
+    const colors = color === "red"
+        ? ["#ff2020", "#ff6868", "#ff0000", "#ffb0b0"]
+        : ["#fff7c2", "#ffdc68", "#ff9d20", "#d18aff", "#ffffff"];
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (2 + Math.random() * 11) * power;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: Math.random() * 5 + 2,
+            life: 1,
+            decay: .009 + Math.random() * .015,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            gravity: .035
+        });
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    backgroundParticles.forEach(p => {
+        p.y -= p.speed;
+        p.phase += .025;
+
+        if (p.y < -10) {
+            p.y = window.innerHeight + 10;
+            p.x = Math.random() * window.innerWidth;
+        }
+
+        const alpha = p.alpha * (.5 + .5 * Math.sin(p.phase));
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#ffdb80";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#ffbd42";
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= .985;
+        p.vy *= .985;
+        p.life -= p.decay;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+
+/* =====================================
+   KONFETTI
+===================================== */
+
+function confettiBurst(count = 100) {
+    const colors = [
+        "#ffd65e",
+        "#c77dff",
+        "#ffffff",
+        "#ff76a8",
+        "#70e1ff",
+        "#ff9b35"
+    ];
+
+    for (let i = 0; i < count; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDelay =
+            Math.random() * 1.2 + "s";
+
+        confetti.style.animationDuration =
+            (2.5 + Math.random() * 2) + "s";
+
+        confetti.style.transform =
+            "rotate(" + Math.random() * 360 + "deg)";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5500);
+    }
+}
+
+
+/* =====================================
+   EFEKTY POPRAWNEJ ODPOWIEDZI
+===================================== */
+
+function correctEffects() {
+    showFlash("good");
+    createPortal();
+    createRunes();
+
+    burstParticles(180, "gold", 1.4);
+
+    setTimeout(() => burstParticles(90, "gold", 1.1), 250);
+    setTimeout(() => burstParticles(65, "gold", .9), 550);
+
+    playCorrectSound();
+    vibratePhone([100, 50, 200]);
+}
+
+
+/* =====================================
+   EFEKTY BŁĘDNEJ ODPOWIEDZI
+===================================== */
+
+function wrongEffects() {
+    showFlash("bad");
+    shakeCard();
+    createLightning();
+
+    burstParticles(75, "red", 1.5);
+
+    setTimeout(() => burstParticles(35, "red", 1), 180);
+
+    playWrongSound();
+    vibratePhone([200, 100, 200, 100, 400]);
+}
+
+
+/* =====================================
+   WIBRACJE
+===================================== */
+
+function vibratePhone(pattern) {
+    try {
+        if (navigator.vibrate) {
+            navigator.vibrate(pattern);
+        }
+    } catch (e) {}
+}
+
+
+/* =====================================
+   BLOKADA ZAGADEK
+===================================== */
+
+function showBlocked() {
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("blockedScreen").classList.remove("hidden");
+}
+
+
+/* =====================================
+   FINAŁ
+===================================== */
 
 function showFinish() {
-    document.getElementById("game").style.display = "none";
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("blockedScreen").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
 
-    const finish = document.getElementById("finish");
-    finish.classList.add("show");
-
-    document.getElementById("finalLetters").textContent =
-        getLetters(progress);
-
-    launchConfetti();
-
-    setTimeout(launchConfetti, 1200);
-}
-
-function showResult() {
-    const puzzle = puzzles[currentQuestion - 1];
-
-    document.getElementById("answerArea").style.display = "none";
-    document.getElementById("message").textContent = "";
-
-    const result = document.getElementById("result");
-    result.classList.remove("show");
-    void result.offsetWidth;
-    result.classList.add("show");
-
-    document.getElementById("letter").textContent =
-        puzzle.letter;
-
-    if (puzzle.location) {
-        document.getElementById("locationArea").style.display = "block";
-        document.getElementById("location").textContent =
-            puzzle.location;
-    } else {
-        document.getElementById("locationArea").style.display = "none";
-    }
-
-    showLetters();
     updateProgress();
 
+    playFinalSound();
+    showFlash("good");
+    createPortal();
+    createRunes();
+
+    burstParticles(220, "gold", 1.7);
+
+    confettiBurst(140);
+
     setTimeout(() => {
-        burstAtElement(document.getElementById("letter"), 45);
-    }, 250);
+        confettiBurst(110);
+        burstParticles(120, "gold", 1.4);
+    }, 900);
+
+    setTimeout(() => {
+        confettiBurst(100);
+        burstParticles(100, "gold", 1.2);
+    }, 1800);
 }
 
-function showPuzzle() {
-    progress = getProgress();
+
+/* =====================================
+   ŁADOWANIE ZAGADKI
+===================================== */
+
+function loadPuzzle() {
+    updateProgress();
 
     if (progress.length === 10) {
         showFinish();
         return;
     }
 
-    const unlocked = nextUnlocked(progress);
-
-    if (currentQuestion > unlocked) {
-        document.getElementById("game").innerHTML = `
-            <div class="symbol">🔒</div>
-            <h1>Ta zagadka jest jeszcze zamknięta</h1>
-            <p class="locked">
-                Najpierw rozwiąż poprzednią zagadkę.
-                Następnie poszukaj kolejnego kodu QR!
-            </p>
-        `;
+    if (!Number.isInteger(puzzleNumber) || index < 0 || index >= 10) {
+        showBlocked();
         return;
     }
 
-    const puzzle = puzzles[currentQuestion - 1];
+    if (progress.includes(index)) {
+        document.getElementById("question").textContent =
+            "Ta zagadka została już rozwiązana. Możesz przejść dalej!";
 
-    document.getElementById("questionNumber").textContent =
-        "ZAGADKA NR " + currentQuestion;
+        document.getElementById("answer").classList.add("hidden");
+        document.getElementById("checkButton").classList.add("hidden");
+
+        const result = document.getElementById("result");
+        result.classList.add("show");
+
+        document.getElementById("letter").textContent =
+            PUZZLES[index].letter;
+
+        document.getElementById("clue").textContent =
+            PUZZLES[index].clue
+                ? "📍 Wskazówka: " + PUZZLES[index].clue
+                : "🌟 To już ostatnia zagadka! Ułóż hasło z zebranych liter.";
+
+        return;
+    }
+
+    if (index > 0 && !progress.includes(index - 1)) {
+        showBlocked();
+        return;
+    }
 
     document.getElementById("question").textContent =
-        puzzle.question;
-
-    updateProgress();
-
-    if (progress.includes(currentQuestion)) {
-        showResult();
-    }
+        PUZZLES[index].question;
 }
 
-/* ODPOWIEDZI */
+
+/* =====================================
+   SPRAWDZANIE ODPOWIEDZI
+===================================== */
 
 function checkAnswer() {
-    const input = document.getElementById("answer");
-    const userAnswer = normalize(input.value);
-    const puzzle = puzzles[currentQuestion - 1];
+    unlockAudio();
 
-    if (!userAnswer) {
-        showMessage("Wpisz odpowiedź!", "error");
+    if (index < 0 || index >= 10) return;
+    if (progress.includes(index)) return;
+
+    const input = document.getElementById("answer");
+    const answer = normalize(input.value);
+    const puzzle = PUZZLES[index];
+
+    const correct = puzzle.answers.some(
+        a => normalize(a) === answer
+    );
+
+    const message = document.getElementById("message");
+
+    if (!answer) {
+        message.textContent = "Najpierw wpisz odpowiedź!";
+        message.className = "wrong";
+        playWrongSound();
         return;
     }
 
-    const correct = puzzle.answers.some(answer =>
-        normalize(answer) === userAnswer
-    );
-
     if (correct) {
-        if (!progress.includes(currentQuestion)) {
-            progress.push(currentQuestion);
-            progress.sort((a, b) => a - b);
-            saveProgress(progress);
-        }
 
+        progress.push(index);
+        progress.sort((a, b) => a - b);
+
+        saveProgress();
         updateProgress();
 
-        magicBurst(
-            window.innerWidth / 2,
-            window.innerHeight / 2,
-            55
-        );
+        correctEffects();
+
+        message.textContent =
+            "✨ DOSKONALE! ODPOWIEDŹ JEST POPRAWNA! ✨";
+
+        message.className = "correct";
+
+        document.getElementById("letter").textContent =
+            puzzle.letter;
+
+        document.getElementById("clue").textContent =
+            puzzle.clue
+                ? "📍 WSKAZÓWKA, GDZIE SZUKAĆ KOLEJNEGO KODU QR: " + puzzle.clue
+                : "🌟 TO JUŻ OSTATNIA ZAGADKA! UŁÓŻ HASŁO Z ZEBRANYCH LITER.";
+
+        document.getElementById("result").classList.add("show");
+
+        input.disabled = true;
+
+        document.getElementById("checkButton").disabled = true;
+        document.getElementById("checkButton").style.opacity = ".5";
 
         if (progress.length === 10) {
-            setTimeout(showFinish, 400);
-        } else {
-            setTimeout(showResult, 250);
+            setTimeout(() => {
+                document.getElementById("result").classList.remove("show");
+                showFinish();
+            }, 4000);
         }
 
     } else {
-        const container = document.getElementById("container");
-        const card = document.getElementById("questionCard");
 
-        container.classList.remove("wrong-flash");
-        card.classList.remove("wrong");
+        wrongEffects();
 
-        void container.offsetWidth;
+        message.textContent =
+            "❌ NIE TA ODPOWIEDŹ! SPRÓBUJ JESZCZE RAZ!";
 
-        container.classList.add("wrong-flash");
-        card.classList.add("wrong");
+        message.className = "wrong";
 
-        setTimeout(() => {
-            card.classList.remove("wrong");
-        }, 500);
-
-        showMessage(
-            "🔮 Niestety, to nie ta odpowiedź. Spróbuj ponownie!",
-            "error"
-        );
-
-        const rect = input.getBoundingClientRect();
-        magicBurst(rect.left + rect.width / 2, rect.top + 10, 12);
+        input.value = "";
+        input.focus();
     }
 }
 
-function showMessage(text, type) {
-    const message = document.getElementById("message");
-    message.textContent = text;
-    message.className = "message " + type;
-}
 
-/* HASŁO KOŃCOWE */
+/* =====================================
+   SPRAWDZANIE HASŁA KOŃCOWEGO
+===================================== */
 
 function checkFinal() {
-    const answer = normalize(
+    unlockAudio();
+
+    const value = normalize(
         document.getElementById("finalAnswer").value
     );
 
     const message = document.getElementById("finalMessage");
 
-    if (answer === "czarownica") {
-        message.textContent =
-            "✨ BRAWO! ODKRYŁEŚ TAJEMNICZE HASŁO! ✨";
-        message.className = "message success";
+    if (value === "czarownica") {
 
-        launchConfetti();
-        magicBurst(window.innerWidth / 2, window.innerHeight / 2, 70);
+        message.innerHTML =
+            "<h2 style='color:#ffe28a'>🎉 GRATULACJE! 🎉</h2>" +
+            "<p>UDAŁO CI SIĘ ROZWIĄZAĆ WSZYSTKIE MAGICZNE ZAGADKI!</p>" +
+            "<p style='font-size:25px'>🔮✨🪄</p>";
 
-        document.getElementById("finalAnswer").style.display = "none";
-        document.querySelector("#finish button").style.display = "none";
+        playFinalSound();
+
+        vibratePhone([100, 60, 100, 60, 300]);
+
+        showFlash("good");
+        createPortal();
+        createRunes();
+
+        burstParticles(250, "gold", 1.8);
+        confettiBurst(160);
+
+        setTimeout(() => {
+            burstParticles(150, "gold", 1.5);
+            confettiBurst(130);
+        }, 800);
+
+        setTimeout(() => {
+            burstParticles(100, "gold", 1.3);
+            confettiBurst(100);
+        }, 1700);
+
+        document.getElementById("finalAnswer").disabled = true;
 
     } else {
+
         message.textContent =
-            "To nie jest prawidłowe hasło. Spróbuj jeszcze raz!";
-        message.className = "message error";
+            "❌ TO NIE JEST WŁAŚCIWE HASŁO. SPRÓBUJ JESZCZE RAZ!";
 
-        const input = document.getElementById("finalAnswer");
-        input.classList.remove("wrong");
-        void input.offsetWidth;
-        input.classList.add("wrong");
+        message.style.color = "#ff7777";
 
-        setTimeout(() => input.classList.remove("wrong"), 500);
+        wrongEffects();
     }
 }
 
-/* ENTER */
 
-document.getElementById("answer").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") checkAnswer();
-});
+/* =====================================
+   OBSŁUGA ENTER
+===================================== */
 
-document.getElementById("finalAnswer").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") checkFinal();
-});
+document.getElementById("answer").addEventListener(
+    "keydown",
+    function(e) {
+        if (e.key === "Enter") checkAnswer();
+    }
+);
 
-/* START */
+document.getElementById("finalAnswer").addEventListener(
+    "keydown",
+    function(e) {
+        if (e.key === "Enter") checkFinal();
+    }
+);
 
-createBackground();
-showPuzzle();
+
+/* =====================================
+   START GRY
+===================================== */
+
+loadPuzzle();
 
 </script>
 
