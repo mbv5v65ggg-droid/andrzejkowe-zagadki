@@ -18,8 +18,8 @@ body {
     font-family: Georgia, "Times New Roman", serif;
     color: #fff;
     background:
-        radial-gradient(circle at 50% 0%, #59318a 0%, transparent 42%),
-        linear-gradient(145deg, #180b2d, #090414 75%);
+        radial-gradient(ellipse at top, #563078 0%, transparent 55%),
+        linear-gradient(145deg, #180b2d, #090414);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -33,9 +33,8 @@ body {
     background: linear-gradient(160deg, #291344, #160b28);
     border: 1px solid #c9a64b;
     border-radius: 22px;
-    box-shadow:
-        0 0 25px rgba(212, 175, 55, 0.18),
-        0 15px 45px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 28px rgba(212,175,55,.2),
+                0 15px 45px rgba(0,0,0,.5);
 }
 
 .symbol {
@@ -47,13 +46,13 @@ h1 {
     color: #e6c66f;
     font-size: 27px;
     margin: 5px 0 10px;
-    text-shadow: 0 0 12px rgba(230, 198, 111, 0.25);
+    text-shadow: 0 0 12px rgba(230,198,111,.25);
 }
 
 .subtitle {
     color: #d3c4e6;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: 22px;
 }
 
@@ -68,7 +67,7 @@ h1 {
     justify-content: center;
     flex-wrap: wrap;
     gap: 7px;
-    margin: 0 auto 23px;
+    margin: 0 auto 24px;
 }
 
 .letter {
@@ -100,13 +99,12 @@ h1 {
 .question {
     color: #fff;
     font-size: 19px;
-    line-height: 1.55;
+    line-height: 1.6;
     margin: 0 0 23px;
 }
 
 input {
     width: 100%;
-    min-width: 0;
     padding: 15px;
     border: 1px solid #b99b55;
     border-radius: 11px;
@@ -119,7 +117,7 @@ input {
 
 input:focus {
     border-color: #f0d47e;
-    box-shadow: 0 0 10px rgba(230, 198, 111, 0.2);
+    box-shadow: 0 0 10px rgba(230,198,111,.2);
 }
 
 button {
@@ -136,7 +134,7 @@ button {
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
 .secondary {
@@ -170,17 +168,25 @@ button:active {
     display: block;
     font-size: 54px;
     margin-top: 8px;
-    text-shadow: 0 0 20px rgba(230, 198, 111, 0.5);
+    text-shadow: 0 0 20px rgba(230,198,111,.5);
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .footer {
     color: #9583aa;
     font-size: 11px;
     margin-top: 25px;
+}
+
+.final-letters {
+    font-size: 25px;
+    letter-spacing: 5px;
+    color: #e6c66f;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
 }
 
 .reset {
@@ -192,27 +198,16 @@ button:active {
     cursor: pointer;
 }
 
-.final-letters {
-    font-size: 25px;
-    letter-spacing: 5px;
-    color: #e6c66f;
-    margin: 20px 0;
-    overflow-wrap: anywhere;
-}
-
 @media (max-width: 380px) {
     .container {
         padding: 23px 16px;
     }
-
     h1 {
         font-size: 24px;
     }
-
     .question {
         font-size: 17px;
     }
-
     .letter {
         width: 27px;
     }
@@ -254,6 +249,7 @@ button:active {
 
         <div class="message" id="message"></div>
         <div id="reward" class="reward hidden"></div>
+
         <button id="nextButton" class="hidden" onclick="nextQuestion()">
             Następna zagadka
         </button>
@@ -285,4 +281,365 @@ button:active {
             type="text"
             placeholder="Wpisz końcowe hasło..."
             autocomplete="off"
+        >
 
+        <button onclick="checkFinal()">
+            Odkryj finał
+        </button>
+
+        <div class="message" id="finalMessage"></div>
+    </div>
+
+    <div id="lockedFinish" class="hidden">
+        <h1>Jeszcze chwila...</h1>
+        <p class="question">
+            Nie wszystkie zagadki zostały jeszcze rozwiązane.
+        </p>
+        <button onclick="goToUnlocked()">
+            Wróć do gry
+        </button>
+    </div>
+
+    <div class="footer">
+        ✦ Andrzejkowa przygoda ✦
+    </div>
+
+    <div class="reset" onclick="resetGame()">
+        Zresetuj postęp gry
+    </div>
+</div>
+
+<script>
+const zagadki = [
+    {
+        tresc: "Wypada w nocy z 29 na 30 listopada, a na stole królują świeczki, wosk i wróżby. Co to za wieczór?",
+        odpowiedzi: ["andrzejki"],
+        litera: "W"
+    },
+    {
+        tresc: "Topi się w garnuszku, chlapnie w zimnej wodzie i nagle zamienia się w serce, klucz albo chmurkę. Co to?",
+        odpowiedzi: ["wosk"],
+        litera: "C"
+    },
+    {
+        tresc: "Stoją w rządku od ściany do drzwi. Ten, który pierwszy przekroczy próg, przepowiada, kto pierwszy wyjdzie za mąż lub się ożeni. Co to?",
+        odpowiedzi: ["buty", "but"],
+        litera: "I"
+    },
+    {
+        tresc: "Przepowiada przyszłość, zna tajemnice losu i często zagląda do magicznej kuli. Kim jest?",
+        odpowiedzi: ["wrozka", "wrozbita", "jasnowidz", "czarodziejka"],
+        litera: "A"
+    },
+    {
+        tresc: "Ma ząbki, choć nie gryzie. Otwiera drzwi, ale sam nigdy przez nie nie przechodzi. Co to?",
+        odpowiedzi: ["klucz"],
+        litera: "R"
+    },
+    {
+        tresc: "Ma knot, daje światło i często płonie podczas andrzejkowych wróżb. Co to?",
+        odpowiedzi: ["swieca", "swieczka"],
+        litera: "O"
+    },
+    {
+        tresc: "Można do niej nalać wody, a podczas andrzejkowych wróżb służy do lania wosku. Co to?",
+        odpowiedzi: ["miska"],
+        litera: "C"
+    },
+    {
+        tresc: "Jest okrągła, tajemnicza i podobno pokazuje przyszłość. Czarownice często zaglądają do niej, by zobaczyć, co nadejdzie. Co to?",
+        odpowiedzi: ["krysztalowa kula", "kula krysztalowa"],
+        litera: "N"
+    },
+    {
+        tresc: "Jest słodkie, chrupiące, a w środku skrywa małą karteczkę z przepowiednią. Co to?",
+        odpowiedzi: ["ciasteczko z wrozba", "ciastko z wrozba"],
+        litera: "Z"
+    },
+    {
+        tresc: "Jest okrągła, metalowa, można nią zapłacić, a czasem wrzuca się ją do studni na szczęście. Co to?",
+        odpowiedzi: ["moneta"],
+        litera: "A"
+    }
+];
+
+const KLUCZ = "andrzejkiPostepFinalV4";
+const HASLO = "czarownica";
+
+function normalize(text) {
+    return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ł/g, "l")
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
+function loadState() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(KLUCZ));
+        if (saved && Array.isArray(saved.solved)) {
+            return {
+                solved: saved.solved.filter(n =>
+                    Number.isInteger(n) && n >= 1 && n <= 10
+                )
+            };
+        }
+    } catch (e) {}
+    return { solved: [] };
+}
+
+let state = loadState();
+let current = 1;
+let answered = false;
+
+function unlockedNumber() {
+    let n = 1;
+    while (state.solved.includes(n)) n++;
+    return Math.min(n, 10);
+}
+
+function saveState() {
+    localStorage.setItem(KLUCZ, JSON.stringify(state));
+}
+
+function showLetters() {
+    const letters = document.getElementById("letters");
+    letters.innerHTML = "";
+
+    zagadki.forEach((z, i) => {
+        const div = document.createElement("div");
+        div.className = "letter";
+
+        if (state.solved.includes(i + 1)) {
+            div.textContent = z.litera;
+        } else {
+            div.textContent = "?";
+            div.classList.add("empty");
+        }
+
+        letters.appendChild(div);
+    });
+
+    document.getElementById("count").textContent =
+        state.solved.length;
+}
+
+function showGame() {
+    document.getElementById("game").classList.remove("hidden");
+    document.getElementById("locked").classList.add("hidden");
+    document.getElementById("finish").classList.add("hidden");
+    document.getElementById("lockedFinish").classList.add("hidden");
+
+    if (state.solved.length === 10) {
+        showFinish();
+        return;
+    }
+
+    if (current > unlockedNumber()) {
+        document.getElementById("game").classList.add("hidden");
+        document.getElementById("locked").classList.remove("hidden");
+        return;
+    }
+
+    const z = zagadki[current - 1];
+
+    showLetters();
+
+    document.getElementById("number").textContent =
+        "ZAGADKA " + current + " / 10";
+
+    document.getElementById("question").textContent = z.tresc;
+    document.getElementById("answer").value = "";
+    document.getElementById("message").textContent = "";
+    document.getElementById("message").className = "message";
+    document.getElementById("reward").classList.add("hidden");
+    document.getElementById("nextButton").classList.add("hidden");
+
+    const check = document.getElementById("checkButton");
+
+    if (state.solved.includes(current)) {
+        answered = true;
+        check.classList.add("hidden");
+
+        document.getElementById("message").textContent =
+            "Ta zagadka została już rozwiązana!";
+        document.getElementById("message").className =
+            "message success";
+
+        document.getElementById("reward").innerHTML =
+            "Zdobyta litera: <span class='reward-letter'>" +
+            z.litera + "</span>";
+
+        document.getElementById("reward").classList.remove("hidden");
+
+        if (current < 10) {
+            document.getElementById("nextButton").textContent =
+                "Następna zagadka";
+            document.getElementById("nextButton").classList.remove("hidden");
+        }
+
+    } else {
+        answered = false;
+        check.classList.remove("hidden");
+    }
+
+    if (current === 10 && state.solved.length === 9) {
+        document.getElementById("checkButton").textContent =
+            "Sprawdź ostatnią odpowiedź";
+    } else {
+        document.getElementById("checkButton").textContent =
+            "Sprawdź odpowiedź";
+    }
+}
+
+function checkAnswer() {
+    if (answered) return;
+
+    const input = document.getElementById("answer");
+    const answer = normalize(input.value);
+    const z = zagadki[current - 1];
+
+    const message = document.getElementById("message");
+
+    if (!answer) {
+        message.textContent = "Najpierw wpisz odpowiedź!";
+        message.className = "message error";
+        return;
+    }
+
+    if (z.odpowiedzi.some(a => normalize(a) === answer)) {
+        answered = true;
+
+        state.solved.push(current);
+        state.solved.sort((a, b) => a - b);
+        saveState();
+        showLetters();
+
+        message.textContent = "Brawo! Poprawna odpowiedź!";
+        message.className = "message success";
+
+        document.getElementById("reward").innerHTML =
+            "Twoja magiczna litera:" +
+            "<span class='reward-letter'>" + z.litera + "</span>";
+
+        document.getElementById("reward").classList.remove("hidden");
+        document.getElementById("checkButton").classList.add("hidden");
+
+        if (state.solved.length === 10) {
+            setTimeout(showFinish, 1800);
+        } else if (current < 10) {
+            document.getElementById("nextButton").textContent =
+                "Następna zagadka";
+            document.getElementById("nextButton").classList.remove("hidden");
+
+            setTimeout(() => {
+                if (answered && current < 10) nextQuestion();
+            }, 1800);
+        }
+    } else {
+        message.textContent = "Niestety, to nie ta odpowiedź. Spróbuj jeszcze raz!";
+        message.className = "message error";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (state.solved.length === 10) {
+        showFinish();
+        return;
+    }
+
+    current = unlockedNumber();
+
+    if (current > 10) {
+        showFinish();
+        return;
+    }
+
+    history.replaceState(null, "", "?q=" + current);
+    showGame();
+}
+
+function goToUnlocked() {
+    current = unlockedNumber();
+
+    if (current > 10) {
+        showFinish();
+        return;
+    }
+
+    history.replaceState(null, "", "?q=" + current);
+    showGame();
+}
+
+function showFinish() {
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("locked").classList.add("hidden");
+    document.getElementById("lockedFinish").classList.add("hidden");
+    document.getElementById("finish").classList.remove("hidden");
+
+    document.getElementById("finalLetters").textContent =
+        zagadki.map(z => z.litera).join(" ");
+
+    showLetters();
+}
+
+function checkFinal() {
+    const answer = normalize(
+        document.getElementById("finalAnswer").value
+    );
+
+    const message = document.getElementById("finalMessage");
+
+    if (answer === HASLO) {
+        message.innerHTML =
+            "🎉 BRAWO! Udało Ci się! Odkryłeś magiczne hasło CZAROWNICA! 🎉";
+        message.className = "message success";
+    } else {
+        message.textContent =
+            "To jeszcze nie to hasło. Spróbuj ułożyć litery w odpowiedniej kolejności!";
+        message.className = "message error";
+    }
+}
+
+function resetGame() {
+    if (!confirm("Czy na pewno chcesz zresetować cały postęp gry?")) {
+        return;
+    }
+
+    localStorage.removeItem(KLUCZ);
+    state = { solved: [] };
+    current = 1;
+    answered = false;
+
+    history.replaceState(null, "", "?q=1");
+    showGame();
+}
+
+document.getElementById("answer").addEventListener("keydown", e => {
+    if (e.key === "Enter") checkAnswer();
+});
+
+document.getElementById("finalAnswer").addEventListener("keydown", e => {
+    if (e.key === "Enter") checkFinal();
+});
+
+const params = new URLSearchParams(window.location.search);
+const requested = parseInt(params.get("q"), 10);
+
+if (state.solved.length === 10) {
+    showFinish();
+} else {
+    current = Number.isInteger(requested) && requested >= 1 && requested <= 10
+        ? requested
+        : unlockedNumber();
+
+    showGame();
+}
+</script>
+
+</body>
+</html>
