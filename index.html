@@ -8,1084 +8,913 @@
 <title>Andrzejkowe Zagadki QR</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
- --gold:#ffda78;
- --purple:#a855f7;
- --dark:#10001f;
- --text:#fff8e9;
+* {
+    box-sizing: border-box;
 }
 
-body{
- margin:0;
- min-height:100vh;
- padding:20px 13px;
- display:flex;
- justify-content:center;
- align-items:center;
- color:var(--text);
- font-family:Arial,sans-serif;
- background:
- radial-gradient(circle at 15% 15%,#62218b 0,transparent 35%),
- radial-gradient(circle at 85% 85%,#41105d 0,transparent 35%),
- linear-gradient(135deg,#10001f,#210b35,#090014);
- overflow-x:hidden;
+:root {
+    --gold: #ffda78;
+    --purple: #a855f7;
+    --dark: #10001f;
 }
 
-body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- opacity:.55;
- background-image:
- radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent),
- radial-gradient(2px 2px at 90px 120px,#ffda78 50%,transparent),
- radial-gradient(1px 1px at 150px 70px,#fff 50%,transparent),
- radial-gradient(2px 2px at 180px 160px,#d7a4ff 50%,transparent);
- background-size:190px 180px;
- animation:stars 12s linear infinite;
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 14px 40px;
+    color: white;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #482078 0%, transparent 35%),
+        radial-gradient(circle at 80% 75%, #35105b 0%, transparent 35%),
+        linear-gradient(135deg, #10001f, #1d0733, #090014);
+    overflow-x: hidden;
 }
 
-@keyframes stars{
- from{transform:translateY(0)}
- to{transform:translateY(-180px)}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 90px 120px, #ffda78, transparent),
+        radial-gradient(2px 2px at 160px 70px, white, transparent),
+        radial-gradient(2px 2px at 230px 180px, #c084fc, transparent);
+    background-size: 260px 220px;
+    animation: stars 12s linear infinite;
 }
 
-.container{
- width:100%;
- max-width:490px;
- position:relative;
- z-index:1;
- padding:25px 19px;
- border:1px solid rgba(255,218,120,.7);
- border-radius:25px;
- background:linear-gradient(145deg,rgba(42,19,62,.97),rgba(17,5,30,.97));
- box-shadow:0 0 25px #a855f755,0 0 50px #ffda7822;
- text-align:center;
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-220px); }
 }
 
-h1{
- color:var(--gold);
- font-size:27px;
- margin:3px 0 8px;
- text-shadow:0 0 15px #ffda78,0 0 30px #a855f7;
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    border: 1px solid rgba(255,218,120,.55);
+    border-radius: 25px;
+    background: rgba(20, 5, 38, .91);
+    box-shadow:
+        0 0 25px rgba(168,85,247,.35),
+        0 0 55px rgba(255,218,120,.12),
+        inset 0 0 25px rgba(168,85,247,.08);
+    text-align: center;
+    animation: appear .7s ease;
 }
 
-h2{color:var(--gold)}
-
-.subtitle{
- color:#d9c6ed;
- font-size:14px;
- margin-bottom:20px;
+@keyframes appear {
+    from { opacity: 0; transform: scale(.88) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.progressText{
- font-size:13px;
- color:#e8d9f7;
- margin:15px 0 8px;
+h1 {
+    color: var(--gold);
+    font-size: 27px;
+    text-shadow: 0 0 15px #ffbd42;
+    margin: 5px 0 12px;
 }
 
-.progressBar{
- height:10px;
- background:#3a2450;
- border-radius:20px;
- overflow:hidden;
- margin-bottom:15px;
+.subtitle {
+    color: #e7d5ff;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-.progressFill{
- height:100%;
- width:0%;
- background:linear-gradient(90deg,#a855f7,#ffda78,#fff);
- box-shadow:0 0 15px #ffda78;
- transition:width .6s;
+.progress {
+    margin: 20px 0;
+    color: var(--gold);
+    font-weight: bold;
 }
 
-.letters{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:7px;
- margin:12px 0 20px;
+.progress-track {
+    height: 10px;
+    width: 100%;
+    background: #38234e;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 9px;
 }
 
-.letter{
- width:29px;
- height:34px;
- display:flex;
- align-items:center;
- justify-content:center;
- border:1px solid #9a6ac0;
- border-radius:8px;
- color:var(--gold);
- background:#ffffff0d;
- font-weight:bold;
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #a855f7, #ffda78);
+    border-radius: 20px;
+    transition: width .5s ease;
 }
 
-.letter.empty{
- color:#765d89;
- border-style:dashed;
+.card {
+    padding: 20px 16px;
+    margin: 20px 0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(91,44,130,.5), rgba(31,10,53,.8));
+    border: 1px solid rgba(255,218,120,.35);
 }
 
-.stats{
- display:flex;
- justify-content:space-around;
- gap:7px;
- margin:12px 0 18px;
+.number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
-.stat{
- flex:1;
- padding:9px 4px;
- border:1px solid #6f4a87;
- border-radius:12px;
- background:#ffffff0b;
- font-size:12px;
+.question {
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: bold;
 }
 
-.stat strong{
- display:block;
- color:var(--gold);
- font-size:17px;
- margin-top:4px;
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 12px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 2px solid #9b64d6;
+    background: #160728;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
 }
 
-.riddleNumber{
- color:var(--gold);
- font-size:13px;
- letter-spacing:2px;
- margin:12px 0;
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(255,218,120,.3);
 }
 
-.riddle{
- font-size:19px;
- line-height:1.55;
- margin:18px 0 22px;
+button {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 15px 12px;
+    margin-top: 10px;
+    color: #241035;
+    background: linear-gradient(135deg, #ffda78, #ffb52e);
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255,190,70,.25);
+    transition: transform .2s, filter .2s;
 }
 
-input{
- width:100%;
- padding:15px 12px;
- border-radius:12px;
- border:2px solid #8054a0;
- background:#130820;
- color:white;
- font-size:17px;
- text-align:center;
- outline:none;
+button:active {
+    transform: scale(.96);
 }
 
-input:focus{
- border-color:var(--gold);
- box-shadow:0 0 15px #ffda7866;
+button.secondary {
+    background: linear-gradient(135deg, #a855f7, #7136b5);
+    color: white;
+    box-shadow: 0 0 18px rgba(168,85,247,.3);
 }
 
-button{
- width:100%;
- border:0;
- padding:15px;
- margin-top:12px;
- border-radius:12px;
- font-size:16px;
- font-weight:bold;
- color:#24112f;
- background:linear-gradient(100deg,#ffda78,#e9a9ff);
- cursor:pointer;
- box-shadow:0 4px 15px #0005,0 0 12px #a855f733;
- transition:transform .15s,filter .15s;
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
-button:active{
- transform:scale(.96);
- filter:brightness(1.2);
+.hint-area {
+    margin-top: 17px;
 }
 
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
+.hint {
+    display: none;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid rgba(255,218,120,.4);
+    border-radius: 12px;
+    color: #ffe8ad;
+    background: rgba(255,218,120,.08);
+    line-height: 1.5;
+    animation: appear .3s ease;
 }
 
-button.secondary{
- color:#fff;
- background:linear-gradient(100deg,#713a9b,#44205e);
- border:1px solid #a77ac5;
+.location {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 13px;
+    color: #e8d4ff;
+    background: rgba(168,85,247,.12);
+    border: 1px solid rgba(168,85,247,.4);
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-button.reset{
- background:transparent;
- color:#bba5ca;
- border:1px solid #59416c;
- font-size:12px;
- padding:10px;
- box-shadow:none;
+.message {
+    min-height: 35px;
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.5;
 }
 
-.message{
- min-height:42px;
- margin-top:14px;
- font-weight:bold;
- line-height:1.5;
+.success {
+    color: #9dffbd;
+    text-shadow: 0 0 12px #38ff80;
 }
 
-.success{
- color:#8cffb0;
- text-shadow:0 0 12px #49ff8a;
+.error {
+    color: #ff7777;
+    text-shadow: 0 0 12px red;
 }
 
-.error{
- color:#ff8585;
- text-shadow:0 0 12px #ff4545;
+.collected {
+    margin-top: 18px;
+    color: #ffda78;
+    font-size: 13px;
 }
 
-.hintBox{
- display:none;
- margin-top:12px;
- padding:14px;
- border-radius:12px;
- color:#ffe9ad;
- background:#ffda7815;
- border:1px solid #ffda7866;
- font-size:14px;
- line-height:1.5;
+.reset {
+    margin-top: 22px;
+    color: #bda5d5;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: auto;
+    padding: 8px;
+    box-shadow: none;
 }
 
-.locationBox{
- display:none;
- margin-top:17px;
- padding:15px;
- border-radius:13px;
- color:#ffe8a6;
- background:linear-gradient(135deg,#6a3b8c44,#ffda7815);
- border:1px solid #ffda78;
- line-height:1.5;
- box-shadow:0 0 18px #ffda7822;
+.hidden {
+    display: none !important;
 }
 
-.smallInfo{
- font-size:12px;
- color:#c7b1d9;
- margin-top:15px;
- line-height:1.5;
+/* ANIMACJE MAGIC EXTREME */
+
+.shake {
+    animation: shake .5s ease;
 }
 
-.hidden{display:none!important}
-
-.finalLetters{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:7px;
- margin:23px 0;
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    15%,45%,75% { transform: translateX(-10px); }
+    30%,60%,90% { transform: translateX(10px); }
 }
 
-.finalLetter{
- width:34px;
- height:43px;
- display:flex;
- align-items:center;
- justify-content:center;
- color:var(--gold);
- font-weight:bold;
- font-size:23px;
- border:1px solid #ffda78;
- border-radius:9px;
- background:#ffda7812;
- box-shadow:0 0 12px #ffda7822;
- animation:letterGlow 2s infinite alternate;
+.flash {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: white;
+    animation: flash .65s ease forwards;
 }
 
-@keyframes letterGlow{
- from{box-shadow:0 0 5px #ffda7822}
- to{box-shadow:0 0 17px #ffda7888}
+@keyframes flash {
+    0% { opacity: 0; }
+    15% { opacity: .85; }
+    100% { opacity: 0; }
 }
 
-.finalLabel{
- color:var(--gold);
- font-size:18px;
- font-weight:bold;
- margin:15px 0 8px;
+.particle {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    font-size: 25px;
+    animation: particle 1.8s ease-out forwards;
 }
 
-.chest{
- font-size:100px;
- margin:20px 0;
- display:inline-block;
- filter:drop-shadow(0 0 15px #ffda78);
- animation:chestGlow 1.5s infinite alternate;
+@keyframes particle {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(.5) rotate(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x),var(--y)) scale(1.7) rotate(360deg);
+    }
 }
 
-@keyframes chestGlow{
- from{transform:scale(1) rotate(-3deg);filter:drop-shadow(0 0 8px #ffda78)}
- to{transform:scale(1.13) rotate(3deg);filter:drop-shadow(0 0 30px #ffda78)}
+.portal {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 5px solid #ffda78;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    z-index: 25;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    animation: portal 1s ease-out forwards;
+    box-shadow: 0 0 25px #ffda78, inset 0 0 20px #a855f7;
 }
 
-.chestOpen{
- animation:openChest 1.2s ease-out forwards;
+@keyframes portal {
+    to {
+        width: 180vmax;
+        height: 180vmax;
+        opacity: 0;
+        border-width: 1px;
+    }
 }
 
-@keyframes openChest{
- 0%{transform:scale(.2) rotate(-25deg);opacity:0}
- 55%{transform:scale(1.3) rotate(8deg);opacity:1}
- 75%{transform:scale(.9) rotate(-5deg)}
- 100%{transform:scale(1) rotate(0)}
+.magic-glow {
+    animation: glow 1.2s ease-in-out infinite alternate;
 }
 
-.portal{
- position:fixed;
- inset:0;
- z-index:10;
- pointer-events:none;
- background:radial-gradient(circle,#fff 0%,#ffda78bb 12%,#a855f7bb 38%,transparent 72%);
- animation:portal .9s ease-out forwards;
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #ffda78); }
+    to { filter: drop-shadow(0 0 25px #ffda78); }
 }
 
-@keyframes portal{
- 0%{opacity:0;transform:scale(.1)}
- 35%{opacity:1}
- 100%{opacity:0;transform:scale(2.7)}
+.letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 22px 0;
 }
 
-.shake{animation:shake .45s}
-
-@keyframes shake{
- 0%,100%{transform:translateX(0)}
- 15%{transform:translateX(-11px)}
- 30%{transform:translateX(11px)}
- 45%{transform:translateX(-8px)}
- 60%{transform:translateX(8px)}
- 75%{transform:translateX(-4px)}
+.letter {
+    width: 34px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: #271039;
+    font-weight: 900;
+    font-size: 19px;
+    background: linear-gradient(145deg, #ffe9a8, #e8a92f);
+    box-shadow: 0 0 12px rgba(255,218,120,.35);
+    animation: letterIn .5s ease both;
 }
 
-.flash{animation:flash .7s}
-
-@keyframes flash{
- 0%,100%{box-shadow:0 0 25px #a855f755}
- 50%{box-shadow:0 0 65px #ffda78,0 0 100px #a855f7}
+@keyframes letterIn {
+    from { transform: rotateY(180deg) scale(.3); opacity: 0; }
+    to { transform: rotateY(0) scale(1); opacity: 1; }
 }
 
-.particle{
- position:fixed;
- z-index:20;
- pointer-events:none;
- font-size:23px;
- animation:fly 1.5s ease-out forwards;
+.chest {
+    font-size: 105px;
+    margin: 20px 0;
+    animation: chestPulse 1s infinite alternate;
+    filter: drop-shadow(0 0 20px #ffda78);
 }
 
-@keyframes fly{
- 0%{transform:translate(0,0) scale(.5) rotate(0);opacity:1}
- 100%{transform:translate(var(--x),var(--y)) scale(1.6) rotate(180deg);opacity:0}
+@keyframes chestPulse {
+    from { transform: scale(1) rotate(-3deg); }
+    to { transform: scale(1.15) rotate(3deg); }
 }
 
-.footer{
- font-size:11px;
- color:#a98dbd;
- margin-top:20px;
+.chest-open {
+    animation: chestOpen 1s ease forwards;
 }
 
-@media(max-width:380px){
- .container{padding:21px 14px}
- h1{font-size:23px}
- .riddle{font-size:17px}
- .finalLetter{width:29px;height:38px}
+@keyframes chestOpen {
+    0% { transform: scale(1) rotate(0); }
+    40% { transform: scale(1.4) rotate(-10deg); }
+    70% { transform: scale(1.5) rotate(10deg); }
+    100% { transform: scale(1.2) rotate(0); }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 21px 14px;
+    }
+    h1 { font-size: 23px; }
+    .question { font-size: 16px; }
+    .letter {
+        width: 29px;
+        height: 39px;
+        font-size: 17px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="mainCard">
+<div class="container" id="game">
 
- <h1>✨ Magiczna Zagadka ✨</h1>
- <div class="subtitle">Odkryj wszystkie tajemnice Andrzejek!</div>
+    <h1>🔮 MAGICZNE ZAGADKI 🔮</h1>
+    <div class="subtitle">
+        Witaj w andrzejkowej przygodzie!<br>
+        Rozwiązuj zagadki, odkrywaj tajemnice i zbieraj magiczne litery.
+    </div>
 
- <div class="progressText" id="progressText">Twoje zebrane litery (0/10)</div>
- <div class="progressBar">
-  <div class="progressFill" id="progressFill"></div>
- </div>
+    <div class="progress">
+        <span id="progressText">Rozwiązane zagadki: 0/10</span>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
 
- <div class="letters" id="letters"></div>
+    <div id="puzzleScreen">
+        <div class="card">
+            <div class="number" id="puzzleNumber">ZAGADKA 1/10</div>
+            <div class="question" id="question"></div>
+        </div>
 
- <div class="stats">
-  <div class="stat">⏱️ Czas<strong id="timer">00:00</strong></div>
-  <div class="stat">❌ Błędy<strong id="mistakes">0</strong></div>
-  <div class="stat">🔮 Podpowiedzi<strong id="hintsUsed">0</strong></div>
- </div>
+        <input id="answer" type="text" placeholder="Wpisz swoją odpowiedź..." autocomplete="off">
 
- <div id="gameScreen">
-  <div class="riddleNumber" id="riddleNumber">ZAGADKA 1/10</div>
-  <div class="riddle" id="riddleText"></div>
+        <button id="checkButton" onclick="checkAnswer()">
+            ✨ SPRAWDŹ ODPOWIEDŹ
+        </button>
 
-  <input id="answer" type="text"
-   placeholder="Wpisz swoją odpowiedź"
-   autocomplete="off"
-   autocapitalize="off">
+        <div class="hint-area">
+            <button class="secondary" onclick="showHint(1)" id="hintButton1">
+                🪄 PODPOWIEDŹ 1
+            </button>
+            <div class="hint" id="hint1"></div>
 
-  <button id="checkButton">✨ SPRAWDŹ ODPOWIEDŹ</button>
-  <button class="secondary" id="hintButton">🔮 PODPOWIEDŹ</button>
+            <button class="secondary" onclick="showHint(2)" id="hintButton2">
+                🌙 PODPOWIEDŹ 2
+            </button>
+            <div class="hint" id="hint2"></div>
+        </div>
 
-  <div class="hintBox" id="hintBox"></div>
-  <div class="message" id="message"></div>
-  <div class="locationBox" id="locationBox"></div>
- </div>
+        <div class="message" id="message"></div>
 
- <div id="finalScreen" class="hidden">
-  <h2>🌟 WIELKI FINAŁ! 🌟</h2>
+        <div class="location hidden" id="locationBox">
+            📍 <strong>Wskazówka lokalizacji:</strong><br>
+            <span id="locationText"></span>
+        </div>
 
-  <p>Udało Ci się zdobyć wszystkie litery!</p>
-  <p style="color:#ffda78;font-weight:bold">
-   Teraz czeka Cię ostatnie wyzwanie...
-  </p>
-  <p>Ułóż z zebranych liter magiczne hasło!</p>
+        <div class="collected" id="collectedText"></div>
+    </div>
 
-  <div class="finalLetters" id="finalLetters"></div>
+    <div id="finalLocked" class="hidden">
+        <div class="card">
+            <h1>🔒 FINAŁ ZABLOKOWANY</h1>
+            <p class="subtitle">
+                Najpierw rozwiąż wszystkie 10 zagadek i zdobądź wszystkie litery.
+            </p>
+        </div>
+    </div>
 
-  <div class="finalLabel">Hasło:</div>
-  <input id="finalAnswer" type="text"
-   placeholder="Wpisz ułożone hasło"
-   autocomplete="off"
-   autocapitalize="off">
+    <div id="finalScreen" class="hidden">
+        <h1>🌟 WIELKI FINAŁ! 🌟</h1>
 
-  <button id="finalButton">✨ ODKRYJ FINAŁ</button>
-  <div class="message" id="finalMessage"></div>
- </div>
+        <p class="subtitle">
+            Udało Ci się zdobyć wszystkie litery!<br>
+            Teraz czeka Cię ostatnie wyzwanie...<br>
+            Ułóż z zebranych liter magiczne hasło!
+        </p>
 
- <div id="chestScreen" class="hidden">
-  <h2>🎉 GRATULACJE! 🎉</h2>
-  <div class="chest chestOpen" id="chest">🎁</div>
-  <p style="font-size:21px;color:#ffda78;font-weight:bold">
-   TAJEMNICA ZOSTAŁA ODKRYTA!
-  </p>
-  <p>Udało Ci się rozwiązać wszystkie zagadki i odnaleźć magiczne hasło!</p>
-  <p>Jesteś prawdziwym mistrzem Andrzejek! 🔮</p>
-  <p style="color:#ffda78">✨ Skrzynia skarbów została otwarta! ✨</p>
- </div>
+        <div class="letters" id="finalLetters"></div>
 
- <button class="reset" id="resetButton">↻ Zresetuj postęp gry</button>
+        <div class="card">
+            <label for="finalAnswer" style="color:#ffda78;font-weight:bold;">
+                Hasło:
+            </label>
+            <input id="finalAnswer" type="text" placeholder="Wpisz hasło..." autocomplete="off">
+            <button onclick="checkFinal()">
+                ✨ ODKRYJ FINAŁ
+            </button>
+            <div class="message" id="finalMessage"></div>
+        </div>
 
- <div class="footer">🔮 Andrzejkowa przygoda • Powodzenia! ✨</div>
+        <div id="treasure" class="hidden">
+            <div class="chest" id="chest">🎁</div>
+            <h1 class="magic-glow">GRATULACJE!</h1>
+            <p class="subtitle">
+                Udało Ci się rozwiązać wszystkie zagadki!<br>
+                Odkryłeś tajemnicę andrzejkowej przygody!
+            </p>
+            <div style="font-size:45px;margin:15px;">✨🎉🔮🎉✨</div>
+        </div>
+    </div>
+
+    <button class="reset" onclick="resetGame()">
+        Resetuj postęp gry
+    </button>
 </div>
 
 <script>
-"use strict";
-
-/* =================================
-   ZAPIS POSTĘPÓW
-================================= */
-
-const STORAGE_KEY="andrzejkiPostepQRV6";
-const START_KEY="andrzejkiStartV1";
-const MISTAKES_KEY="andrzejkiMistakesV1";
-const HINTS_KEY="andrzejkiHintsV1";
-const FINAL_KEY="andrzejkiFinalV1";
-
-/* Hasło jest sprawdzane w kodzie,
-   ale nigdy nie jest pokazywane uczestnikowi. */
-const FINAL_PASSWORD="czarownica";
-
-/* =================================
-   10 ZAGADEK
-   PYTANIA ZACHOWANE
-================================= */
-
-const puzzles=[
-
+const puzzles = [
  {
   question:"Wypada w nocy z 29 na 30 listopada, a na stole królują świeczki, wosk i wróżby.",
   answers:["andrzejki"],
   letter:"W",
   hint1:"To wyjątkowy wieczór pełen wróżb i zabaw.",
   hint2:"Nazwa zaczyna się na literę A.",
-  location:"📍 Wskazówka: Tam, gdzie piłka odbija się od podłogi, a sportowe emocje sięgają zenitu."
+  location:"Tam, gdzie piłka odbija się od podłogi, a sportowe emocje sięgają zenitu."
  },
-
  {
   question:"Topi się w garnuszku, chlapnie w zimnej wodzie i nagle zamienia się w serce, klucz albo chmurkę.",
   answers:["wosk"],
   letter:"C",
   hint1:"Można go znaleźć w świecy.",
   hint2:"Podczas andrzejkowej zabawy leje się go przez klucz.",
-  location:"📍 Wskazówka: Tam, gdzie uczniowie udają się podczas krótkiej przerwy od lekcji."
+  location:"Tam, gdzie uczniowie udają się podczas krótkiej przerwy od lekcji."
  },
-
  {
   question:"Stoją w rządku od ściany do drzwi. Ten, który pierwszy przekroczy próg, jako pierwszy zmieni stan cywilny lub przeżyje wielką przygodę.",
   answers:["buty","but"],
   letter:"I",
   hint1:"Mogą być sportowe, eleganckie lub zimowe.",
   hint2:"Nosimy je na stopach.",
-  location:"📍 Wskazówka: Tam, gdzie kurtki i plecaki czekają, aż znów ruszysz w drogę."
+  location:"Tam, gdzie kurtki i plecaki czekają, aż znów ruszysz w drogę."
  },
-
  {
   question:"Kto przepowiada przyszłość? Zna się na kartach, fusach i liniach papilarnych, a czasem ma też czarodziejską różdżkę.",
   answers:["wrozka","wrozbita","jasnowidz","czarodziejka"],
   letter:"A",
   hint1:"Podczas Andrzejek taka osoba może przepowiadać przyszłość.",
   hint2:"Może być nią wróżka albo wróżbita.",
-  location:"📍 Wskazówka: Wyżej niż zwykle, tam, gdzie kolejne szkolne tajemnice czekają na odkrycie."
+  location:"Wyżej niż zwykle, tam, gdzie kolejne szkolne tajemnice czekają na odkrycie."
  },
-
  {
   question:"Mam ząbki, choć nie jem, a w Andrzejki moje ucho służy za magiczny lejek.",
   answers:["klucz"],
   letter:"R",
   hint1:"Bez niego czasem nie wejdziesz do domu.",
   hint2:"W andrzejkowych wróżbach używa się go do przelewania wosku.",
-  location:"📍 Wskazówka: Tam, gdzie kończy się szkolny dach, a zaczyna świat poza murami."
+  location:"Tam, gdzie kończy się szkolny dach, a zaczyna świat poza murami."
  },
-
  {
   question:"Kiedy się topię, płaczę woskowymi łzami, a mój płomień rozświetla wieczór z wróżbami.",
   answers:["swieca","swieczka"],
   letter:"O",
   hint1:"Może być zapachowa lub zwykła.",
   hint2:"Zapala się ją zapałką lub zapalniczką.",
-  location:"📍 Wskazówka: Niedaleko miejsca, w którym nauczyciele planują, rozmawiają i rozwiązują szkolne sprawy."
+  location:"Niedaleko miejsca, w którym nauczyciele planują, rozmawiają i rozwiązują szkolne sprawy."
  },
-
  {
   question:"Wypełniasz mnie zimną wodą, by gorący wosk mógł wpaść do środka i zamienić się w figurę.",
   answers:["miska"],
   letter:"C",
   hint1:"To naczynie kuchenne.",
   hint2:"Może być duża albo mała, często okrągła.",
-  location:"📍 Wskazówka: Tam, skąd można spojrzeć na sportowe zmagania z nieco innej perspektywy."
+  location:"Tam, skąd można spojrzeć na sportowe zmagania z nieco innej perspektywy."
  },
-
  {
   question:"Jestem szklana, okrągła i podobno widać we mnie wszystko, co dopiero ma się wydarzyć.",
   answers:["krysztalowa kula","kula krysztalowa"],
   letter:"N",
   hint1:"Kojarzy się z wróżkami i czarodziejami.",
   hint2:"Jest przezroczysta i ma kształt kuli.",
-  location:"📍 Wskazówka: Tam, gdzie można załatwić sprawy związane z praktykami zawodowymi."
+  location:"Tam, gdzie można załatwić sprawy związane z praktykami zawodowymi."
  },
-
  {
   question:"Gdy je przełamiesz w andrzejkowy wieczór, w środku znajdziesz mały skarb – karteczkę z wróżbą na przyszły rok.",
   answers:["ciasteczko z wrozba","ciastko z wrozba","ciasteczko","ciastko"],
   letter:"Z",
   hint1:"To coś słodkiego, co można zjeść.",
   hint2:"W środku znajduje się karteczka z przepowiednią.",
-  location:"📍 Wskazówka: Tam, gdzie szkolne drogi się łączą i można przejść z jednej części budynku do drugiej."
+  location:"Tam, gdzie szkolne drogi się łączą i można przejść z jednej części budynku do drugiej."
  },
-
  {
   question:"Wrzucasz ją przez lewe ramię do miski z wodą, by spełniło się twoje marzenie. Często ma orła i reszkę.",
   answers:["moneta"],
   letter:"A",
   hint1:"Może mieć nominał 1 zł, 2 zł lub 5 zł.",
   hint2:"Jest wykonana z metalu i znajduje się w portfelu.",
-  location:"✨ To ostatnia zagadka! Po zdobyciu litery czeka Cię wielki finał."
+  location:"To ostatnia zagadka! Po zdobyciu litery czeka Cię wielki finał."
  }
-
 ];
 
-/* =================================
-   ELEMENTY I STAN
-================================= */
+const STORAGE_KEY = "andrzejkiPostepQRV6";
+const START_KEY = "andrzejkiStartV1";
 
-const $=id=>document.getElementById(id);
+let progress = loadProgress();
+let currentPuzzle = 1;
 
-let progress=loadArray(STORAGE_KEY);
-let mistakes=Number(localStorage.getItem(MISTAKES_KEY)||0);
-let hintsUsed=Number(localStorage.getItem(HINTS_KEY)||0);
-let startTime=Number(localStorage.getItem(START_KEY)||0);
-let currentPuzzle=1;
-let hintLevel=0;
-let timerInterval=null;
-let solvedThisVisit=false;
+const params = new URLSearchParams(window.location.search);
+const requestedPuzzle = Number(params.get("q"));
 
-const gameScreen=$("gameScreen");
-const finalScreen=$("finalScreen");
-const chestScreen=$("chestScreen");
-const mainCard=$("mainCard");
-
-/* =================================
-   POMOCNICZE
-================================= */
-
-function loadArray(key){
- try{
-  const result=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(result)?result:[];
- }catch(e){
-  return [];
- }
+function loadProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length === 10) return saved;
+    } catch(e) {}
+    return Array(10).fill(false);
 }
 
-function normalize(value){
- return String(value)
-  .toLowerCase()
-  .trim()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/ł/g,"l")
-  .replace(/[^a-z0-9 ]/g,"")
-  .replace(/\s+/g," ");
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 }
 
-function saveProgress(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
- localStorage.setItem(MISTAKES_KEY,String(mistakes));
- localStorage.setItem(HINTS_KEY,String(hintsUsed));
+function normalize(value) {
+    return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ł/g, "l")
+        .replace(/[^a-z0-9 ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
 }
 
-function getNumberFromURL(){
- const params=new URLSearchParams(location.search);
- const number=Number(params.get("q")||"1");
- if(!Number.isInteger(number)||number<1||number>10)return 1;
- return number;
+function solvedCount() {
+    return progress.filter(Boolean).length;
 }
 
-function setURL(number){
- const url=new URL(location.href);
- url.searchParams.set("q",String(number));
- history.replaceState({},"",url);
+function updateProgress() {
+    const count = solvedCount();
+    document.getElementById("progressText").textContent =
+        "Rozwiązane zagadki: " + count + "/10";
+    document.getElementById("progressFill").style.width =
+        (count * 10) + "%";
+
+    document.getElementById("collectedText").textContent =
+        "Zdobyte litery: " + count + "/10";
 }
 
-function startTimer(){
- if(!startTime){
-  startTime=Date.now();
-  localStorage.setItem(START_KEY,String(startTime));
- }
- clearInterval(timerInterval);
- updateTimer();
- timerInterval=setInterval(updateTimer,1000);
+function playSound(type) {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const ctx = new AudioContext();
+        const now = ctx.currentTime;
+
+        const notes = type === "success"
+            ? [523, 659, 784, 1046]
+            : type === "error"
+            ? [180, 130]
+            : [440, 660, 880];
+
+        notes.forEach((frequency, index) => {
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+
+            gain.gain.setValueAtTime(.0001, now + index * .12);
+            gain.gain.exponentialRampToValueAtTime(.18, now + index * .12 + .03);
+            gain.gain.exponentialRampToValueAtTime(.0001, now + index * .12 + .2);
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(now + index * .12);
+            oscillator.stop(now + index * .12 + .23);
+        });
+
+        setTimeout(() => ctx.close(), 1500);
+    } catch(e) {}
 }
 
-function updateTimer(){
- if(!startTime)return;
- const seconds=Math.floor((Date.now()-startTime)/1000);
- const min=String(Math.floor(seconds/60)).padStart(2,"0");
- const sec=String(seconds%60).padStart(2,"0");
- $("timer").textContent=min+":"+sec;
+function vibrate(pattern) {
+    if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+    }
 }
 
-function updateStats(){
- $("progressText").textContent="Twoje zebrane litery ("+progress.length+"/10)";
- $("progressFill").style.width=(progress.length*10)+"%";
- $("mistakes").textContent=mistakes;
- $("hintsUsed").textContent=hintsUsed;
+function particles(amount = 35) {
+    const symbols = ["✨","⭐","🌟","💫","🔮","🪄","💜","🌙","🎉"];
 
- const area=$("letters");
- area.innerHTML="";
+    for (let i = 0; i < amount; i++) {
+        const item = document.createElement("div");
+        item.className = "particle";
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
- for(let i=0;i<10;i++){
-  const item=document.createElement("div");
-  item.className="letter"+(progress[i]?"":" empty");
-  item.textContent=progress[i]||"•";
-  area.appendChild(item);
- }
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.top = (30 + Math.random() * 40) + "vh";
+        item.style.setProperty("--x", (Math.random() * 400 - 200) + "px");
+        item.style.setProperty("--y", (Math.random() * -600 - 100) + "px");
+
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 1900);
+    }
 }
 
-/* =================================
-   DŹWIĘKI
-================================= */
+function successEffect() {
+    const flash = document.createElement("div");
+    flash.className = "flash";
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 700);
 
-function tone(freq,duration,type="sine",volume=.07){
- try{
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext)return;
+    const portal = document.createElement("div");
+    portal.className = "portal";
+    document.body.appendChild(portal);
+    setTimeout(() => portal.remove(), 1100);
 
-  const ctx=new AudioContext();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-
-  osc.type=type;
-  osc.frequency.value=freq;
-  gain.gain.value=volume;
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-  osc.stop(ctx.currentTime+duration);
-  osc.onended=()=>ctx.close();
- }catch(e){}
+    particles(40);
+    playSound("success");
+    vibrate([100, 60, 100, 60, 250]);
 }
 
-function successSound(){
- tone(523,.2);
- setTimeout(()=>tone(659,.2),130);
- setTimeout(()=>tone(784,.2),260);
- setTimeout(()=>tone(1046,.4),390);
+function errorEffect() {
+    document.getElementById("game").classList.remove("shake");
+    void document.getElementById("game").offsetWidth;
+    document.getElementById("game").classList.add("shake");
+
+    playSound("error");
+    vibrate([150, 70, 150]);
 }
 
-function errorSound(){
- tone(180,.3,"sawtooth",.07);
- setTimeout(()=>tone(130,.25,"sawtooth",.05),150);
+function showPuzzle(number) {
+    currentPuzzle = number;
+
+    document.getElementById("puzzleScreen").classList.remove("hidden");
+    document.getElementById("finalScreen").classList.add("hidden");
+    document.getElementById("finalLocked").classList.add("hidden");
+
+    const puzzle = puzzles[number - 1];
+
+    document.getElementById("puzzleNumber").textContent =
+        "ZAGADKA " + number + "/10";
+
+    document.getElementById("question").textContent = puzzle.question;
+    document.getElementById("hint1").textContent = puzzle.hint1;
+    document.getElementById("hint2").textContent = puzzle.hint2;
+    document.getElementById("locationText").textContent = puzzle.location;
+
+    document.getElementById("hint1").style.display = "none";
+    document.getElementById("hint2").style.display = "none";
+
+    document.getElementById("message").textContent = "";
+    document.getElementById("message").className = "message";
+
+    document.getElementById("answer").value = "";
+    document.getElementById("locationBox").classList.toggle(
+        "hidden", !progress[number - 1]
+    );
+
+    const solved = progress[number - 1];
+
+    document.getElementById("checkButton").disabled = solved;
+    document.getElementById("answer").disabled = solved;
+
+    if (solved) {
+        document.getElementById("message").textContent =
+            "✨ Ta zagadka została już rozwiązana! Zdobyta litera: " +
+            puzzle.letter;
+        document.getElementById("message").className = "message success";
+        document.getElementById("checkButton").textContent = "ZAGADKA ROZWIĄZANA";
+    } else {
+        document.getElementById("checkButton").textContent =
+            "✨ SPRAWDŹ ODPOWIEDŹ";
+    }
+
+    updateProgress();
 }
 
-function finalSound(){
- tone(523,.3);
- setTimeout(()=>tone(659,.3),180);
- setTimeout(()=>tone(784,.3),360);
- setTimeout(()=>tone(1046,.7),540);
+function showHint(number) {
+    const hint = document.getElementById("hint" + number);
+    hint.style.display = "block";
+    playSound("hint");
+    vibrate(35);
 }
 
-/* =================================
-   WIBRACJE
-================================= */
+function checkAnswer() {
+    const input = document.getElementById("answer");
+    const message = document.getElementById("message");
 
-function vibrate(pattern){
- try{
-  if(navigator.vibrate)navigator.vibrate(pattern);
- }catch(e){}
+    if (progress[currentPuzzle - 1]) return;
+
+    const answer = normalize(input.value);
+    const puzzle = puzzles[currentPuzzle - 1];
+
+    if (!answer) {
+        message.textContent = "Najpierw wpisz odpowiedź!";
+        message.className = "message error";
+        errorEffect();
+        return;
+    }
+
+    const correct = puzzle.answers.some(
+        item => normalize(item) === answer
+    );
+
+    if (correct) {
+        progress[currentPuzzle - 1] = true;
+        saveProgress();
+        updateProgress();
+
+        message.textContent =
+            "✨ BRAWO! Zdobywasz literę: " + puzzle.letter + " ✨";
+        message.className = "message success";
+
+        document.getElementById("locationBox").classList.remove("hidden");
+        document.getElementById("checkButton").disabled = true;
+        input.disabled = true;
+
+        successEffect();
+
+        if (solvedCount() === 10) {
+            setTimeout(showFinal, 1400);
+        } else {
+            message.textContent += " Zeskanuj kolejny kod QR!";
+        }
+    } else {
+        message.textContent = "❌ To nie jest poprawna odpowiedź. Spróbuj jeszcze raz!";
+        message.className = "message error";
+        errorEffect();
+    }
 }
 
-/* =================================
-   EFEKTY MAGICZNE
-================================= */
+function showFinal() {
+    document.getElementById("puzzleScreen").classList.add("hidden");
+    document.getElementById("finalLocked").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
 
-function portalEffect(){
- const portal=document.createElement("div");
- portal.className="portal";
- document.body.appendChild(portal);
- setTimeout(()=>portal.remove(),1000);
+    const scrambled = ["Z","O","C","W","A","R","N","I","A","C"];
+    const letters = document.getElementById("finalLetters");
+    letters.innerHTML = "";
+
+    scrambled.forEach((letter, index) => {
+        const element = document.createElement("div");
+        element.className = "letter";
+        element.style.animationDelay = (index * .08) + "s";
+        element.textContent = letter;
+        letters.appendChild(element);
+    });
+
+    document.getElementById("finalAnswer").value = "";
+    document.getElementById("finalMessage").textContent = "";
+
+    const completed = localStorage.getItem("andrzejkiFinalV1") === "true";
+
+    if (completed) {
+        revealTreasure(false);
+    } else {
+        document.getElementById("treasure").classList.add("hidden");
+    }
 }
 
-function particles(amount=28){
- const symbols=["✨","⭐","💜","🔮","🌟","✦","💫","⚡"];
+function checkFinal() {
+    const input = document.getElementById("finalAnswer");
+    const message = document.getElementById("finalMessage");
 
- for(let i=0;i<amount;i++){
-  const p=document.createElement("div");
-  p.className="particle";
-  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    if (normalize(input.value) === "czarownica") {
+        localStorage.setItem("andrzejkiFinalV1", "true");
+        message.textContent = "✨ HASŁO POPRAWNE! ✨";
+        message.className = "message success";
 
-  p.style.left=Math.random()*100+"vw";
-  p.style.top=(35+Math.random()*40)+"vh";
-  p.style.setProperty("--x",(Math.random()*400-200)+"px");
-  p.style.setProperty("--y",(Math.random()*-400-50)+"px");
-
-  document.body.appendChild(p);
-  setTimeout(()=>p.remove(),1600);
- }
+        successEffect();
+        setTimeout(() => revealTreasure(true), 800);
+    } else {
+        message.textContent = "❌ Niepoprawne hasło! Spróbuj ponownie.";
+        message.className = "message error";
+        errorEffect();
+    }
 }
 
-function shakeCard(){
- mainCard.classList.remove("shake");
- void mainCard.offsetWidth;
- mainCard.classList.add("shake");
+function revealTreasure(celebrate) {
+    document.getElementById("treasure").classList.remove("hidden");
+
+    const chest = document.getElementById("chest");
+    chest.textContent = "🎁";
+    chest.classList.remove("chest-open");
+
+    void chest.offsetWidth;
+    chest.classList.add("chest-open");
+
+    if (celebrate) {
+        particles(90);
+        setTimeout(() => particles(60), 700);
+        playSound("success");
+        vibrate([100, 50, 100, 50, 300, 100, 300]);
+    }
 }
 
-function showMessage(text,type){
- $("message").textContent=text;
- $("message").className="message "+type;
+function resetGame() {
+    const confirmReset = confirm(
+        "Czy na pewno chcesz usunąć cały zapisany postęp gry?"
+    );
+
+    if (!confirmReset) return;
+
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(START_KEY);
+    localStorage.removeItem("andrzejkiFinalV1");
+
+    progress = Array(10).fill(false);
+
+    const q = Number(new URLSearchParams(window.location.search).get("q"));
+
+    if (q >= 1 && q <= 10) {
+        showPuzzle(q);
+    } else {
+        showPuzzle(1);
+    }
+
+    playSound("hint");
 }
 
-/* =================================
-   ŁADOWANIE ZAGADKI
-================================= */
-
-function loadPuzzle(){
- updateStats();
-
- if(progress.length>=10){
-  showFinal();
-  return;
- }
-
- currentPuzzle=getNumberFromURL();
-
- /* Zabezpieczenie kolejności zagadek. */
- if(currentPuzzle>progress.length+1){
-  currentPuzzle=progress.length+1;
-  setURL(currentPuzzle);
- }
-
- const puzzle=puzzles[currentPuzzle-1];
- const alreadySolved=Boolean(progress[currentPuzzle-1]);
-
- $("riddleNumber").textContent="ZAGADKA "+currentPuzzle+"/10";
- $("riddleText").textContent=puzzle.question;
-
- $("answer").value="";
- $("hintBox").style.display="none";
- $("locationBox").style.display="none";
- $("message").textContent="";
- $("message").className="message";
-
- hintLevel=0;
- solvedThisVisit=alreadySolved;
-
- $("hintButton").disabled=false;
- $("hintButton").textContent="🔮 PODPOWIEDŹ";
- $("checkButton").disabled=false;
- $("checkButton").textContent="✨ SPRAWDŹ ODPOWIEDŹ";
-
- gameScreen.classList.remove("hidden");
- finalScreen.classList.add("hidden");
- chestScreen.classList.add("hidden");
-
- if(alreadySolved){
-  showMessage("✨ Ta zagadka została już rozwiązana!","success");
-  $("locationBox").textContent=puzzle.location;
-  $("locationBox").style.display="block";
-  $("checkButton").disabled=true;
-  $("checkButton").textContent="✓ ZAGADKA ROZWIĄZANA";
-  $("hintButton").disabled=true;
- }
-
- startTimer();
- updateStats();
-}
-
-/* =================================
-   SPRAWDZANIE ODPOWIEDZI
-================================= */
-
-function checkAnswer(){
- if(solvedThisVisit||progress[currentPuzzle-1])return;
-
- const value=normalize($("answer").value);
- const puzzle=puzzles[currentPuzzle-1];
-
- if(!value){
-  showMessage("Najpierw wpisz swoją odpowiedź!","error");
-  errorSound();
-  vibrate(100);
-  return;
- }
-
- const correct=puzzle.answers.some(a=>normalize(a)===value);
-
- if(correct){
-  solvedThisVisit=true;
-
-  progress[currentPuzzle-1]=puzzle.letter;
-  saveProgress();
-  updateStats();
-
-  showMessage("✨ DOSKONALE! ODPOWIEDŹ JEST POPRAWNA! ✨","success");
-
-  $("locationBox").textContent=puzzle.location;
-  $("locationBox").style.display="block";
-
-  $("checkButton").disabled=true;
-  $("checkButton").textContent="✓ ZAGADKA ROZWIĄZANA";
-  $("hintButton").disabled=true;
-
-  $("answer").disabled=true;
-
-  mainCard.classList.add("flash");
-  portalEffect();
-  particles(35);
-  successSound();
-  vibrate([100,50,100,50,250]);
-
-  if(progress.length===10){
-   setTimeout(showFinal,2200);
-  }
-
- }else{
-  mistakes++;
-  saveProgress();
-  updateStats();
-
-  showMessage("❌ NIE TA ODPOWIEDŹ! SPRÓBUJ JESZCZE RAZ!","error");
-
-  errorSound();
-  vibrate([180,70,180]);
-  shakeCard();
- }
-}
-
-/* =================================
-   PODPOWIEDZI
-================================= */
-
-function showHint(){
- if(solvedThisVisit)return;
-
- const puzzle=puzzles[currentPuzzle-1];
-
- if(hintLevel===0){
-  $("hintBox").textContent="🔮 "+puzzle.hint1;
-  hintLevel=1;
-  hintsUsed++;
-  $("hintButton").textContent="🔮 DRUGA PODPOWIEDŹ";
-
- }else if(hintLevel===1){
-  $("hintBox").textContent="✨ "+puzzle.hint2;
-  hintLevel=2;
-  hintsUsed++;
-  $("hintButton").textContent="WYKORZYSTANO PODPOWIEDZI";
-  $("hintButton").disabled=true;
-
- }else{
-  return;
- }
-
- $("hintBox").style.display="block";
- saveProgress();
- updateStats();
- tone(660,.25);
-}
-
-/* =================================
-   FINAŁ
-================================= */
-
-function showFinal(){
- clearInterval(timerInterval);
-
- gameScreen.classList.add("hidden");
- finalScreen.classList.remove("hidden");
- chestScreen.classList.add("hidden");
-
- const finalLetters=$("finalLetters");
- finalLetters.innerHTML="";
-
- /*
-   Pomieszane litery:
-   Z O C W A R N I A C
-
-   Nie pokazujemy gotowego hasła.
- */
- const scrambled=["Z","O","C","W","A","R","N","I","A","C"];
-
- scrambled.forEach((letter,index)=>{
-  const box=document.createElement("div");
-  box.className="finalLetter";
-  box.textContent=letter;
-  box.style.animationDelay=(index*.08)+"s";
-  finalLetters.appendChild(box);
- });
-
- $("finalAnswer").value="";
- $("finalAnswer").disabled=false;
- $("finalMessage").textContent="";
- $("finalMessage").className="message";
-
- portalEffect();
- particles(20);
- tone(784,.4);
-}
-
-/* =================================
-   SPRAWDZANIE HASŁA KOŃCOWEGO
-================================= */
-
-function checkFinal(){
- const value=normalize($("finalAnswer").value);
-
- if(!value){
-  $("finalMessage").textContent="Wpisz ułożone hasło!";
-  $("finalMessage").className="message error";
-  errorSound();
-  vibrate(100);
-  return;
- }
-
- if(value===FINAL_PASSWORD){
-  localStorage.setItem(FINAL_KEY,"true");
-
-  $("finalMessage").textContent="✨ HASŁO POPRAWNE! ✨";
-  $("finalMessage").className="message success";
-
-  $("finalAnswer").disabled=true;
-  $("finalButton").disabled=true;
-
-  portalEffect();
-  particles(50);
-  finalSound();
-  vibrate([100,50,100,50,100,50,300]);
-
-  setTimeout(showChest,1400);
-
- }else{
-  $("finalMessage").textContent="❌ To nie jest poprawne hasło. Ułóż litery jeszcze raz!";
-  $("finalMessage").className="message error";
-
-  errorSound();
-  vibrate([180,70,180]);
-  shakeCard();
- }
-}
-
-/* =================================
-   SKRZYNIA SKARBÓW
-================================= */
-
-function showChest(){
- clearInterval(timerInterval);
-
- gameScreen.classList.add("hidden");
- finalScreen.classList.add("hidden");
- chestScreen.classList.remove("hidden");
-
- $("chest").classList.remove("chestOpen");
- void $("chest").offsetWidth;
- $("chest").classList.add("chestOpen");
-
- portalEffect();
- particles(65);
- finalSound();
-}
-
-/* =================================
-   RESET GRY
-================================= */
-
-function resetGame(){
- const confirmed=confirm(
-  "Czy na pewno chcesz usunąć cały postęp i rozpocząć grę od początku?"
- );
-
- if(!confirmed)return;
-
- localStorage.removeItem(STORAGE_KEY);
- localStorage.removeItem(START_KEY);
- localStorage.removeItem(MISTAKES_KEY);
- localStorage.removeItem(HINTS_KEY);
- localStorage.removeItem(FINAL_KEY);
-
- progress=[];
- mistakes=0;
- hintsUsed=0;
- startTime=0;
- currentPuzzle=1;
-
- $("answer").disabled=false;
- $("finalAnswer").disabled=false;
- $("checkButton").disabled=false;
- $("hintButton").disabled=false;
- $("finalButton").disabled=false;
-
- setURL(1);
- loadPuzzle();
-}
-
-/* =================================
-   PRZYCISKI I KLAWIATURA
-================================= */
-
-$("checkButton").addEventListener("click",checkAnswer);
-$("hintButton").addEventListener("click",showHint);
-$("finalButton").addEventListener("click",checkFinal);
-$("resetButton").addEventListener("click",resetGame);
-
-$("answer").addEventListener("keydown",event=>{
- if(event.key==="Enter")checkAnswer();
+document.getElementById("answer").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") checkAnswer();
 });
 
-$("finalAnswer").addEventListener("keydown",event=>{
- if(event.key==="Enter")checkFinal();
+document.getElementById("finalAnswer").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") checkFinal();
 });
 
-/* =================================
-   START GRY
-================================= */
+updateProgress();
 
-if(localStorage.getItem(FINAL_KEY)==="true"){
- updateStats();
- showChest();
-}else{
- loadPuzzle();
+if (requestedPuzzle >= 1 && requestedPuzzle <= 10) {
+    if (solvedCount() === 10) {
+        showFinal();
+    } else {
+        showPuzzle(requestedPuzzle);
+    }
+} else if (solvedCount() === 10) {
+    showFinal();
+} else {
+    showPuzzle(1);
 }
 </script>
 
