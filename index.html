@@ -8,9 +8,7 @@
 <title>Andrzejkowe Zagadki QR</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --gold: #ffda78;
@@ -109,6 +107,36 @@ h1 {
     transition: width .5s ease;
 }
 
+/* STATYSTYKI */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.stat {
+    padding: 13px 7px;
+    border: 1px solid rgba(255,218,120,.3);
+    border-radius: 13px;
+    background: linear-gradient(145deg, rgba(91,44,130,.45), rgba(31,10,53,.8));
+}
+
+.stat-label {
+    color: #d9c2f5;
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(255,218,120,.35);
+}
+
 .card {
     padding: 20px 16px;
     margin: 20px 0;
@@ -164,9 +192,7 @@ button {
     transition: transform .2s, filter .2s;
 }
 
-button:active {
-    transform: scale(.96);
-}
+button:active { transform: scale(.96); }
 
 button.secondary {
     background: linear-gradient(135deg, #a855f7, #7136b5);
@@ -179,9 +205,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.hint-area {
-    margin-top: 17px;
-}
+.hint-area { margin-top: 17px; }
 
 .hint {
     display: none;
@@ -242,15 +266,11 @@ button:disabled {
     box-shadow: none;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 /* ANIMACJE MAGIC EXTREME */
 
-.shake {
-    animation: shake .5s ease;
-}
+.shake { animation: shake .5s ease; }
 
 @keyframes shake {
     0%,100% { transform: translateX(0); }
@@ -377,9 +397,7 @@ button:disabled {
 }
 
 @media (max-width: 380px) {
-    .container {
-        padding: 21px 14px;
-    }
+    .container { padding: 21px 14px; }
     h1 { font-size: 23px; }
     .question { font-size: 16px; }
     .letter {
@@ -408,13 +426,34 @@ button:disabled {
         </div>
     </div>
 
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">⏱️ CZAS GRY</div>
+            <div class="stat-value" id="timeStat">00:00:00</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">❌ BŁĘDY</div>
+            <div class="stat-value" id="errorsStat">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">🪄 UŻYTE PODPOWIEDZI</div>
+            <div class="stat-value" id="hintsStat">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">⭐ BEZ PODPOWIEDZI</div>
+            <div class="stat-value" id="cleanStat">0</div>
+        </div>
+    </div>
+
     <div id="puzzleScreen">
         <div class="card">
             <div class="number" id="puzzleNumber">ZAGADKA 1/10</div>
             <div class="question" id="question"></div>
         </div>
 
-        <input id="answer" type="text" placeholder="Wpisz swoją odpowiedź..." autocomplete="off">
+        <input id="answer" type="text"
+               placeholder="Wpisz swoją odpowiedź..."
+               autocomplete="off">
 
         <button id="checkButton" onclick="checkAnswer()">
             ✨ SPRAWDŹ ODPOWIEDŹ
@@ -466,7 +505,9 @@ button:disabled {
             <label for="finalAnswer" style="color:#ffda78;font-weight:bold;">
                 Hasło:
             </label>
-            <input id="finalAnswer" type="text" placeholder="Wpisz hasło..." autocomplete="off">
+            <input id="finalAnswer" type="text"
+                   placeholder="Wpisz hasło..."
+                   autocomplete="off">
             <button onclick="checkFinal()">
                 ✨ ODKRYJ FINAŁ
             </button>
@@ -481,6 +522,28 @@ button:disabled {
                 Odkryłeś tajemnicę andrzejkowej przygody!
             </p>
             <div style="font-size:45px;margin:15px;">✨🎉🔮🎉✨</div>
+
+            <div class="card">
+                <h1>🏆 TWOJE WYNIKI</h1>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">⏱️ CZAS GRY</div>
+                        <div class="stat-value" id="finalTime">00:00:00</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">❌ BŁĘDY</div>
+                        <div class="stat-value" id="finalErrors">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">🪄 PODPOWIEDZI</div>
+                        <div class="stat-value" id="finalHints">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">⭐ BEZ PODPOWIEDZI</div>
+                        <div class="stat-value" id="finalClean">0</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -575,9 +638,15 @@ const puzzles = [
 
 const STORAGE_KEY = "andrzejkiPostepQRV6";
 const START_KEY = "andrzejkiStartV1";
+const ERRORS_KEY = "andrzejkiErrorsV2";
+const HINTS_KEY = "andrzejkiHintsV2";
+const CLEAN_KEY = "andrzejkiCleanV2";
 
 let progress = loadProgress();
 let currentPuzzle = 1;
+let errors = loadNumber(ERRORS_KEY);
+let hintUsage = loadArray(HINTS_KEY);
+let cleanSolved = loadArray(CLEAN_KEY);
 
 const params = new URLSearchParams(window.location.search);
 const requestedPuzzle = Number(params.get("q"));
@@ -590,8 +659,80 @@ function loadProgress() {
     return Array(10).fill(false);
 }
 
+function loadNumber(key) {
+    const value = Number(localStorage.getItem(key));
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function loadArray(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(value) && value.length === 10) {
+            return value.map(item => Math.max(0, Number(item) || 0));
+        }
+    } catch(e) {}
+    return Array(10).fill(0);
+}
+
 function saveProgress() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function saveStats() {
+    localStorage.setItem(ERRORS_KEY, String(errors));
+    localStorage.setItem(HINTS_KEY, JSON.stringify(hintUsage));
+    localStorage.setItem(CLEAN_KEY, JSON.stringify(cleanSolved));
+}
+
+function ensureStartTime() {
+    let start = Number(localStorage.getItem(START_KEY));
+
+    if (!Number.isFinite(start) || start <= 0) {
+        start = Date.now();
+        localStorage.setItem(START_KEY, String(start));
+    }
+
+    return start;
+}
+
+const startTime = ensureStartTime();
+
+function elapsedSeconds() {
+    return Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+}
+
+function formatTime(seconds) {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    return [hours, minutes, secs]
+        .map(value => String(value).padStart(2, "0"))
+        .join(":");
+}
+
+function updateTimer() {
+    const value = formatTime(elapsedSeconds());
+
+    document.getElementById("timeStat").textContent = value;
+
+    const finalTime = document.getElementById("finalTime");
+    if (finalTime) finalTime.textContent = value;
+}
+
+function updateStats() {
+    const totalHints = hintUsage.reduce((sum, value) => sum + value, 0);
+    const totalClean = cleanSolved.filter(Boolean).length;
+
+    document.getElementById("errorsStat").textContent = errors;
+    document.getElementById("hintsStat").textContent = totalHints;
+    document.getElementById("cleanStat").textContent = totalClean;
+
+    document.getElementById("finalErrors").textContent = errors;
+    document.getElementById("finalHints").textContent = totalHints;
+    document.getElementById("finalClean").textContent = totalClean;
+
+    updateTimer();
 }
 
 function normalize(value) {
@@ -611,13 +752,17 @@ function solvedCount() {
 
 function updateProgress() {
     const count = solvedCount();
+
     document.getElementById("progressText").textContent =
         "Rozwiązane zagadki: " + count + "/10";
+
     document.getElementById("progressFill").style.width =
         (count * 10) + "%";
 
     document.getElementById("collectedText").textContent =
         "Zdobyte litery: " + count + "/10";
+
+    updateStats();
 }
 
 function playSound(type) {
@@ -657,9 +802,7 @@ function playSound(type) {
 }
 
 function vibrate(pattern) {
-    if (navigator.vibrate) {
-        navigator.vibrate(pattern);
-    }
+    if (navigator.vibrate) navigator.vibrate(pattern);
 }
 
 function particles(amount = 35) {
@@ -697,9 +840,10 @@ function successEffect() {
 }
 
 function errorEffect() {
-    document.getElementById("game").classList.remove("shake");
-    void document.getElementById("game").offsetWidth;
-    document.getElementById("game").classList.add("shake");
+    const game = document.getElementById("game");
+    game.classList.remove("shake");
+    void game.offsetWidth;
+    game.classList.add("shake");
 
     playSound("error");
     vibrate([150, 70, 150]);
@@ -738,12 +882,17 @@ function showPuzzle(number) {
     document.getElementById("checkButton").disabled = solved;
     document.getElementById("answer").disabled = solved;
 
+    document.getElementById("hintButton1").disabled = solved;
+    document.getElementById("hintButton2").disabled = solved;
+
     if (solved) {
         document.getElementById("message").textContent =
             "✨ Ta zagadka została już rozwiązana! Zdobyta litera: " +
             puzzle.letter;
+
         document.getElementById("message").className = "message success";
-        document.getElementById("checkButton").textContent = "ZAGADKA ROZWIĄZANA";
+        document.getElementById("checkButton").textContent =
+            "ZAGADKA ROZWIĄZANA";
     } else {
         document.getElementById("checkButton").textContent =
             "✨ SPRAWDŹ ODPOWIEDŹ";
@@ -753,8 +902,22 @@ function showPuzzle(number) {
 }
 
 function showHint(number) {
+    if (progress[currentPuzzle - 1]) return;
+
     const hint = document.getElementById("hint" + number);
-    hint.style.display = "block";
+    const alreadyVisible = hint.style.display === "block";
+
+    if (!alreadyVisible) {
+        hint.style.display = "block";
+
+        // Każda podpowiedź na danej zagadce liczy się tylko raz.
+        hintUsage[currentPuzzle - 1] =
+            Math.max(0, hintUsage[currentPuzzle - 1]) + 1;
+
+        saveStats();
+        updateStats();
+    }
+
     playSound("hint");
     vibrate(35);
 }
@@ -781,7 +944,13 @@ function checkAnswer() {
 
     if (correct) {
         progress[currentPuzzle - 1] = true;
+
+        // Zapisujemy, czy zagadka została rozwiązana bez podpowiedzi.
+        cleanSolved[currentPuzzle - 1] =
+            hintUsage[currentPuzzle - 1] === 0;
+
         saveProgress();
+        saveStats();
         updateProgress();
 
         message.textContent =
@@ -790,6 +959,8 @@ function checkAnswer() {
 
         document.getElementById("locationBox").classList.remove("hidden");
         document.getElementById("checkButton").disabled = true;
+        document.getElementById("hintButton1").disabled = true;
+        document.getElementById("hintButton2").disabled = true;
         input.disabled = true;
 
         successEffect();
@@ -800,7 +971,12 @@ function checkAnswer() {
             message.textContent += " Zeskanuj kolejny kod QR!";
         }
     } else {
-        message.textContent = "❌ To nie jest poprawna odpowiedź. Spróbuj jeszcze raz!";
+        errors++;
+        saveStats();
+        updateStats();
+
+        message.textContent =
+            "❌ To nie jest poprawna odpowiedź. Spróbuj jeszcze raz!";
         message.className = "message error";
         errorEffect();
     }
@@ -813,6 +989,7 @@ function showFinal() {
 
     const scrambled = ["Z","O","C","W","A","R","N","I","A","C"];
     const letters = document.getElementById("finalLetters");
+
     letters.innerHTML = "";
 
     scrambled.forEach((letter, index) => {
@@ -825,6 +1002,8 @@ function showFinal() {
 
     document.getElementById("finalAnswer").value = "";
     document.getElementById("finalMessage").textContent = "";
+
+    updateStats();
 
     const completed = localStorage.getItem("andrzejkiFinalV1") === "true";
 
@@ -841,6 +1020,7 @@ function checkFinal() {
 
     if (normalize(input.value) === "czarownica") {
         localStorage.setItem("andrzejkiFinalV1", "true");
+
         message.textContent = "✨ HASŁO POPRAWNE! ✨";
         message.className = "message success";
 
@@ -863,6 +1043,8 @@ function revealTreasure(celebrate) {
     void chest.offsetWidth;
     chest.classList.add("chest-open");
 
+    updateStats();
+
     if (celebrate) {
         particles(90);
         setTimeout(() => particles(60), 700);
@@ -873,7 +1055,7 @@ function revealTreasure(celebrate) {
 
 function resetGame() {
     const confirmReset = confirm(
-        "Czy na pewno chcesz usunąć cały zapisany postęp gry?"
+        "Czy na pewno chcesz usunąć cały zapisany postęp gry i statystyki?"
     );
 
     if (!confirmReset) return;
@@ -881,8 +1063,16 @@ function resetGame() {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(START_KEY);
     localStorage.removeItem("andrzejkiFinalV1");
+    localStorage.removeItem(ERRORS_KEY);
+    localStorage.removeItem(HINTS_KEY);
+    localStorage.removeItem(CLEAN_KEY);
 
     progress = Array(10).fill(false);
+    errors = 0;
+    hintUsage = Array(10).fill(0);
+    cleanSolved = Array(10).fill(false);
+
+    localStorage.setItem(START_KEY, String(Date.now()));
 
     const q = Number(new URLSearchParams(window.location.search).get("q"));
 
@@ -903,7 +1093,10 @@ document.getElementById("finalAnswer").addEventListener("keydown", function(even
     if (event.key === "Enter") checkFinal();
 });
 
+// Aktualizacja czasu bez przeładowywania strony.
 updateProgress();
+updateTimer();
+setInterval(updateTimer, 1000);
 
 if (requestedPuzzle >= 1 && requestedPuzzle <= 10) {
     if (solvedCount() === 10) {
